@@ -1,0 +1,2522 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySathi — CBSE Class 12 PCM Self-Study Portal (2026–27)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #e2e8f0;
+    }
+    .dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: #1e293b;
+    }
+    html, body {
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .formula-box {
+      font-family: 'Inter', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .tab-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Print-to-PDF Clean Handout Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        break-inside: avoid;
+      }
+      .pyq-solution {
+        display: block !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col transition-colors duration-200">
+  <!-- Sticky Top Navigation -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          S
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">StudySathi</div>
+          <div class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400">CBSE Class 12 PCM • 2026–27</div>
+        </div>
+      </button>
+
+      <!-- Global Search (Desktop/Tablet) -->
+      <div class="relative flex-1 max-w-md hidden md:block">
+        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="globalSearchInput" type="search" placeholder="Search chapters, formulas, reactions, PYQs..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none transition-all" autocomplete="off" />
+        <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-96 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="bookmarksModalBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors" title="Saved Bookmarks">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          <span class="hidden sm:inline">Bookmarks</span>
+          <span id="headerBookmarkCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-200/80 dark:bg-amber-800 text-amber-900 dark:text-amber-100 font-bold">0</span>
+        </button>
+
+        <button id="scalingGuideBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Modular Scaling Guide">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+          <span>Add Chapter</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle Dark Mode" title="Toggle Dark / Light Mode">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-3 pb-3">
+      <div class="relative">
+        <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input id="mobileSearchInput" type="search" placeholder="Search chapters, formulas, PYQs..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none" autocomplete="off" />
+        <div id="mobileSearchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-80 overflow-y-auto z-50"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="appRoot" class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <!-- Dynamically rendered by JS -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">StudySathi CBSE Class 12 PCM</span> • Aligned to Rationalized NCERT / CBSE 2026–27 Syllabus
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="footerScalingBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Modular Scaling Guide</button>
+        <button id="resetProgressBtn" type="button" class="text-rose-600 dark:text-rose-400 hover:underline font-medium">Reset Saved Progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarksModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full max-h-[80vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-500 fill-current" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+          Bookmarked Chapters
+        </h2>
+        <button id="closeBookmarksModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="bookmarksModalBody" class="p-4 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Scaling Guide Modal -->
+  <div id="scalingModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">How to Scale & Add New Chapters</h2>
+        <button id="closeScalingModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>Locate <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-mono text-xs">studyData.subjects</code>:</strong> Find the target subject object (<code class="font-mono text-xs">physics</code>, <code class="font-mono text-xs">chemistry</code>, or <code class="font-mono text-xs">maths</code>) inside the single <code class="font-mono text-xs">&lt;script&gt;</code> block.</li>
+          <li><strong>Push a new chapter object:</strong> Append an entry to its <code class="font-mono text-xs">chapters</code> array with a unique <code class="font-mono text-xs">id</code> and populated <code class="font-mono text-xs">notes</code>, <code class="font-mono text-xs">formulas</code>, <code class="font-mono text-xs">pyqs</code>, and <code class="font-mono text-xs">mcqs</code> arrays.</li>
+          <li><strong>Zero UI edits needed:</strong> Subject progress bars, global search indexing, bookmarking, interactive quiz scoring, and Print-to-PDF automatically pick up the new chapter on reload.</li>
+        </ol>
+        <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs overflow-x-auto font-mono"><code>{
+  id: "phy-semiconductors",
+  number: "Chapter 14",
+  title: "Semiconductor Electronics",
+  unitWeightage: "Unit IX • 7 Marks",
+  readTime: "18 min",
+  tags: ["p-n Junction", "Rectifier", "Energy Bands"],
+  notes: [{ heading: "...", points: ["..."], examTip: "..." }],
+  formulas: [{ name: "...", expression: "...", note: "..." }],
+  pyqs: [{ year: "CBSE 2025", marks: 3, question: "...", solution: ["..."] }],
+  mcqs: [{ question: "...", options: ["A","B","C","D"], correctIndex: 0, explanation: "..." }]
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="resetModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="font-bold text-base text-slate-900 dark:text-white">Reset all study progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400">This will clear your completed chapters, bookmarks, and saved MCQ high scores on this device.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print pointer-events-none fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold"></div>
+
+  <script>
+    // =========================================================================
+    // STUDY DATA — 100% RATIONALIZED CBSE CLASS 12 PCM (2026–27 SYLLABUS)
+    // =========================================================================
+    const studyData = {
+      board: "CBSE",
+      classLevel: "Class 12",
+      session: "2026–27 (Rationalized NCERT)",
+      subjects: [
+        {
+          id: "physics",
+          name: "Physics",
+          code: "Code 042",
+          marksSummary: "70 Theory + 30 Practical",
+          accent: "indigo",
+          tagline: "High-yield Electrostatics, Electricity, AC Circuits & Ray Optics",
+          badgeColor: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300",
+          gradient: "from-indigo-600 to-blue-600",
+          iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/></svg>`,
+          chapters: [
+            {
+              id: "phy-current-electricity",
+              number: "Chapter 3",
+              title: "Current Electricity",
+              unitWeightage: "Unit II • Units I–II: 16 Marks",
+              readTime: "20 min",
+              tags: ["Drift Velocity", "Ohm's Law", "Kirchhoff's Rules", "Wheatstone Bridge", "Cells & EMF"],
+              notes: [
+                {
+                  heading: "1. Electric Current, Drift Velocity & Mobility",
+                  points: [
+                    "Electric current is the rate of flow of charge through a cross-section: I = dQ/dt (SI unit: Ampere, A). Although it has direction, current is a scalar quantity because it obeys algebraic addition, not vector addition.",
+                    "Current density (J = I/A) is a vector quantity directed along the electric field E inside a conductor.",
+                    "Under an applied electric field E, free electrons experience acceleration a = -eE/m and acquire an average constant drift velocity v_d = (eEτ)/m, where τ is the average relaxation time between successive collisions.",
+                    "Relation between current and drift velocity: I = n e A v_d, where n is the free electron number density. Mobility μ = |v_d| / E = eτ/m measures how quickly charge carriers drift per unit electric field."
+                  ],
+                  examTip: "CBSE loves asking the derivation of ρ = m/(ne²τ) starting from v_d = eEτ/m and J = ne v_d. Keep the vector form J = σE handy."
+                },
+                {
+                  heading: "2. Ohm's Law, Resistivity & Temperature Dependence",
+                  points: [
+                    "Ohm's law states V = IR at constant physical conditions. Microscopic form: J = σE, where conductivity σ = 1/ρ = ne²τ/m.",
+                    "Ohmic conductors (metals like Cu, Al) give a linear V–I graph; non-ohmic devices (p-n junction diode, GaAs) violate linearity or show negative resistance regions.",
+                    "For metals (conductors), resistivity increases with temperature because rising thermal agitation reduces relaxation time τ: ρ_T = ρ_0 [1 + α(T - T_0)], where α > 0.",
+                    "For alloys (Nichrome, Manganin, Constantan), ρ is high and α is extremely small, making them ideal for standard resistance coils.",
+                    "For semiconductors (Si, Ge), n increases exponentially with temperature, outweighing the fall in τ; hence ρ decreases with temperature (α < 0)."
+                  ],
+                  examTip: "Remember: Carbon resistor colour codes, potentiometer, and meter bridge are excluded from the rationalized NCERT 2026–27 syllabus."
+                },
+                {
+                  heading: "3. Cells, EMF, Internal Resistance & Grouping",
+                  points: [
+                    "Electromotive force (ε) is the potential difference across cell terminals in an open circuit (I = 0). Internal resistance (r) is the opposition offered by the electrolyte and electrodes.",
+                    "During discharging: V = ε - Ir (so V < ε). During charging: V = ε + Ir (so V > ε). Current through external load R is I = ε / (R + r).",
+                    "Cells in series (same polarity): ε_eq = ε_1 + ε_2 and r_eq = r_1 + r_2. If one cell is reversed, subtract its EMF but still add its internal resistance.",
+                    "Cells in parallel (two cells): ε_eq / r_eq = ε_1/r_1 + ε_2/r_2 and 1/r_eq = 1/r_1 + 1/r_2."
+                  ],
+                  examTip: "From a V vs I graph of a cell, the y-intercept gives EMF (ε) and the negative slope (-dV/dI) gives internal resistance (r)."
+                },
+                {
+                  heading: "4. Kirchhoff's Rules & Balanced Wheatstone Bridge",
+                  points: [
+                    "Junction Rule (KCL): At any circuit junction, algebraic sum of currents is zero (ΣI = 0). It is a direct consequence of the Conservation of Charge.",
+                    "Loop Rule (KVL): Around any closed loop, algebraic sum of changes in potential is zero (ΣΔV = 0). It follows from the Conservation of Energy.",
+                    "Balanced Wheatstone Bridge: Consists of four resistors R_1, R_2, R_3, R_4 with a galvanometer across the bridge arm. When galvanometer current I_g = 0, the bridge is balanced and R_1 / R_2 = R_3 / R_4."
+                  ],
+                  examTip: "Always label current directions clearly in Kirchhoff loop numericals and apply KVL consistently (moving with current across R gives -IR)."
+                }
+              ],
+              formulas: [
+                { name: "Drift Velocity", expression: "v_d = (e E τ) / m = I / (n e A)", note: "SI unit: m/s; τ = relaxation time" },
+                { name: "Carrier Mobility", expression: "μ = |v_d| / E = e τ / m", note: "SI unit: m² V⁻¹ s⁻¹" },
+                { name: "Resistivity (Microscopic)", expression: "ρ = m / (n e² τ)", note: "Independent of wire dimensions" },
+                { name: "Stretching a Wire (n times)", expression: "R' = n² R", note: "Volume A·L remains constant" },
+                { name: "Temp. Dependence of ρ", expression: "ρ_T = ρ_0 [1 + α(T − T_0)]", note: "α > 0 (metals), α < 0 (semiconductors)" },
+                { name: "Terminal Potential Difference", expression: "V = ε − I r", note: "Discharging; r = ((ε/V) − 1) R" },
+                { name: "Parallel Combination (2 Cells)", expression: "ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂),  r_eq = r₁r₂/(r₁ + r₂)", note: "Same polarity connected together" },
+                { name: "Electric Power", expression: "P = V I = I² R = V² / R", note: "SI unit: Watt (W)" },
+                { name: "Balanced Wheatstone Bridge", expression: "R₁ / R₂ = R₃ / R₄", note: "Condition for null deflection (I_g = 0)" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 3,
+                  question: "Derive the expression for drift velocity of free electrons in a conductor in terms of relaxation time τ, and hence deduce Ohm's law in vector form J = σE.",
+                  solution: [
+                    "1. When an electric field E is applied across a conductor, each free electron experiences force F = -eE and acceleration a = -eE/m.",
+                    "2. If an electron has thermal velocity u_i just after a collision and collides again after time t_i, its velocity just before the next collision is v_i = u_i + a t_i.",
+                    "3. Averaging over all N free electrons: average thermal velocity ⟨u_i⟩ = 0 and average collision time ⟨t_i⟩ = τ (relaxation time). Thus, drift velocity v_d = - (eEτ) / m.",
+                    "4. Since current I = n e A |v_d|, current density J = I/A = n e (eEτ/m) = (ne²τ/m) E.",
+                    "5. Identifying electrical conductivity σ = ne²τ/m, we obtain the microscopic vector form of Ohm's law: J = σE."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 2,
+                  question: "A battery of EMF 10 V and internal resistance 3 Ω is connected to a resistor R. If the current in the circuit is 0.5 A, calculate (i) the resistance R and (ii) the terminal voltage of the battery when the circuit is closed.",
+                  solution: [
+                    "Given: ε = 10 V, r = 3 Ω, I = 0.5 A.",
+                    "(i) Using I = ε / (R + r): 0.5 = 10 / (R + 3) ⇒ R + 3 = 20 ⇒ R = 17 Ω.",
+                    "(ii) Terminal voltage V = I R = 0.5 × 17 = 8.5 V (Verification: V = ε − Ir = 10 − 0.5×3 = 8.5 V)."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "Two cells of EMFs ε₁, ε₂ and internal resistances r₁, r₂ are connected in parallel. Derive expressions for the equivalent EMF and equivalent internal resistance of the combination.",
+                  solution: [
+                    "1. Let the common terminal potential difference across the parallel combination be V = V_A − V_B.",
+                    "2. Currents from the two cells are I₁ = (ε₁ − V)/r₁ and I₂ = (ε₂ − V)/r₂.",
+                    "3. Total current I = I₁ + I₂ = (ε₁/r₁ + ε₂/r₂) − V(1/r₁ + 1/r₂).",
+                    "4. Rearranging for V: V = [ (ε₁r₂ + ε₂r₁)/(r₁ + r₂) ] − I [ r₁r₂/(r₁ + r₂) ].",
+                    "5. Comparing with V = ε_eq − I r_eq gives ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) and r_eq = r₁r₂/(r₁ + r₂)."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 3,
+                  question: "State Kirchhoff's rules. Use them to obtain the balance condition for a Wheatstone bridge.",
+                  solution: [
+                    "1. Junction Rule: Algebraic sum of currents meeting at a junction is zero (ΣI = 0). Loop Rule: Algebraic sum of potential differences around any closed loop is zero (ΣΔV = 0).",
+                    "2. Consider bridge arms R₁, R₂, R₃, R₄ with galvanometer current I_g = 0 at balance. By KCL at nodes B and D: I₁ = I₃ and I₂ = I₄.",
+                    "3. Applying KVL to loop ABDA (with I_g = 0): −I₁R₁ + I₂R₂ = 0 ⇒ I₁R₁ = I₂R₂.",
+                    "4. Applying KVL to loop BCDB (with I_g = 0): −I₁R₃ + I₂R₄ = 0 ⇒ I₁R₃ = I₂R₄.",
+                    "5. Dividing the two equations yields the balance condition: R₁ / R₃ = R₂ / R₄ (or R₁ / R₂ = R₃ / R₄)."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "A cylindrical copper wire of resistance R is stretched uniformly until its length becomes double its original length. What is its new resistance?",
+                  options: ["2R", "4R", "R/2", "8R"],
+                  correctIndex: 1,
+                  explanation: "Volume remains constant (A'L' = AL). When L' = 2L, cross-sectional area becomes A' = A/2. Thus R' = ρ(2L)/(A/2) = 4(ρL/A) = 4R."
+                },
+                {
+                  question: "What is the SI unit of mobility (μ) of charge carriers in a conductor?",
+                  options: ["m² V⁻¹ s⁻¹", "m V⁻¹ s⁻¹", "m² V s⁻¹", "C m⁻¹ s⁻¹"],
+                  correctIndex: 0,
+                  explanation: "Mobility μ = v_d / E. Substituting SI units: (m s⁻¹) / (V m⁻¹) = m² V⁻¹ s⁻¹."
+                },
+                {
+                  question: "Kirchhoff's first rule (Junction rule) and second rule (Loop rule) are respectively based on the conservation of:",
+                  options: ["Energy and Charge", "Charge and Momentum", "Charge and Energy", "Momentum and Energy"],
+                  correctIndex: 2,
+                  explanation: "No charge accumulates at a junction (conservation of charge → Junction rule), and electrostatic force is conservative so work around a closed loop is zero (conservation of energy → Loop rule)."
+                },
+                {
+                  question: "For which of the following materials is the temperature coefficient of resistivity (α) negative?",
+                  options: ["Copper", "Nichrome", "Silicon", "Manganin"],
+                  correctIndex: 2,
+                  explanation: "In semiconductors like Silicon (Si), rising temperature exponentially increases free charge carrier density n, causing resistivity to fall (α < 0)."
+                },
+                {
+                  question: "A cell of EMF 12 V and internal resistance 2 Ω is connected to an external resistor of 10 Ω. What is the terminal potential difference across the cell?",
+                  options: ["12 V", "10 V", "8 V", "2 V"],
+                  correctIndex: 1,
+                  explanation: "Circuit current I = ε / (R + r) = 12 / (10 + 2) = 1 A. Terminal voltage V = ε − Ir = 12 − (1)(2) = 10 V."
+                }
+              ]
+            },
+            {
+              id: "phy-alternating-current",
+              number: "Chapter 7",
+              title: "Alternating Current",
+              unitWeightage: "Unit IV • Units III–IV: 17 Marks",
+              readTime: "22 min",
+              tags: ["RMS Values", "LCR Circuit", "Resonance", "Power Factor", "Transformer"],
+              notes: [
+                {
+                  heading: "1. Peak, Mean & RMS Values of AC",
+                  points: [
+                    "An alternating voltage is represented as v = V_m sin(ωt), where V_m is peak amplitude and ω = 2πf is angular frequency (in India, domestic AC frequency f = 50 Hz).",
+                    "Mean (average) value of AC over a complete cycle is ZERO. Over a positive half-cycle, I_avg = 2I_m / π ≈ 0.637 I_m.",
+                    "Root Mean Square (RMS) value equals the equivalent DC that produces the same heat in a resistor over one full cycle: I_rms = I_m / √2 ≈ 0.707 I_m and V_rms = V_m / √2.",
+                    "Standard household 220 V AC supply in India means V_rms = 220 V, so peak voltage V_m = 220√2 ≈ 311 V."
+                  ],
+                  examTip: "Always check whether a numerical gives peak value (from v = V_m sin ωt) or RMS value (from AC voltmeter/ammeter readings)."
+                },
+                {
+                  heading: "2. AC Through Pure R, Pure L & Pure C",
+                  points: [
+                    "Pure Resistor (R): Current and voltage are in the SAME phase (φ = 0). Power consumed P = V_rms I_rms.",
+                    "Pure Inductor (L): Current LAGS voltage by π/2 (90°). Inductive reactance X_L = ωL = 2πfL. For DC (f = 0), X_L = 0 (inductor passes DC easily).",
+                    "Pure Capacitor (C): Current LEADS voltage by π/2 (90°). Capacitive reactance X_C = 1/(ωC) = 1/(2πfC). For DC (f = 0), X_C = ∞ (capacitor blocks steady DC).",
+                    "Average power dissipated in a pure inductor or pure capacitor over a full cycle is ZERO because cos(±90°) = 0. Such current is called wattless current."
+                  ],
+                  examTip: "Use the mnemonic CIVIL: in a Capacitor (C), I leads V; in an Inductor (L), V leads I."
+                },
+                {
+                  heading: "3. Series LCR Circuit, Phasors & Resonance",
+                  points: [
+                    "In a series LCR circuit, V_L and V_C are 180° out of phase, and both are perpendicular to V_R. Resultant voltage V = √[V_R² + (V_L − V_C)²].",
+                    "Impedance Z = √[R² + (X_L − X_C)²], and phase angle φ satisfies tan φ = (X_L − X_C) / R.",
+                    "Resonance occurs when X_L = X_C, giving resonant frequency ω_r = 1/√(LC) or f_r = 1/(2π√LC). At resonance: Z = R (minimum), current I = V/R (maximum), φ = 0, and power factor cos φ = 1.",
+                    "Series LCR resonance is used in radio/TV tuning circuits to select a desired broadcast frequency."
+                  ],
+                  examTip: "At resonance, V_L and V_C can individually exceed the source voltage V, yet they cancel each other out because they are 180° out of phase!"
+                },
+                {
+                  heading: "4. Power in AC Circuits, AC Generator & Transformer",
+                  points: [
+                    "Average power P = V_rms I_rms cos φ, where cos φ = R/Z is the power factor. True power = Apparent power × Power factor.",
+                    "AC Generator converts mechanical energy into electrical energy using electromagnetic induction: ε = N B A ω sin(ωt) = ε_0 sin(ωt).",
+                    "Transformer works on Mutual Induction (AC only) to step up or step down alternating voltage. For an ideal transformer: V_s / V_p = N_s / N_p = I_p / I_s.",
+                    "Four main energy losses in a real transformer: (1) Flux leakage, (2) Resistance of windings (copper/Joule loss → use thick copper wire), (3) Eddy currents (minimized by laminated soft iron core), (4) Hysteresis loss (minimized by soft iron with narrow hysteresis loop)."
+                  ],
+                  examTip: "Step-up transformer has N_s > N_p (V_s > V_p, I_s < I_p); used at power stations to transmit power at high voltage and low current, cutting I²R line losses."
+                }
+              ],
+              formulas: [
+                { name: "RMS Current & Voltage", expression: "I_rms = I_m / √2,   V_rms = V_m / √2", note: "1/√2 ≈ 0.707" },
+                { name: "Inductive Reactance", expression: "X_L = ω L = 2 π f L", note: "SI unit: Ω; proportional to f" },
+                { name: "Capacitive Reactance", expression: "X_C = 1 / (ω C) = 1 / (2 π f C)", note: "SI unit: Ω; inversely proportional to f" },
+                { name: "LCR Impedance", expression: "Z = √[ R² + (X_L − X_C)² ]", note: "Minimum at resonance (Z = R)" },
+                { name: "Phase Angle (LCR)", expression: "tan φ = (X_L − X_C) / R", note: "φ > 0 inductive, φ < 0 capacitive" },
+                { name: "Resonant Frequency", expression: "f_r = 1 / (2 π √(L C))", note: "Occurs when X_L = X_C" },
+                { name: "Average AC Power", expression: "P = V_rms I_rms cos φ", note: "Power factor cos φ = R / Z" },
+                { name: "AC Generator Peak EMF", expression: "ε_0 = N B A ω", note: "ε(t) = ε_0 sin(ωt)" },
+                { name: "Ideal Transformer Ratio", expression: "V_s / V_p = N_s / N_p = I_p / I_s", note: "Efficiency η = (V_s I_s) / (V_p I_p)" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 3,
+                  question: "A series LCR circuit with L = 5.0 H, C = 80 μF, and R = 40 Ω is connected to a variable frequency 230 V AC source. Calculate (i) the angular resonant frequency, (ii) impedance and current amplitude at resonance.",
+                  solution: [
+                    "Given: L = 5.0 H, C = 80 × 10⁻⁶ F, R = 40 Ω, V_rms = 230 V.",
+                    "(i) Angular resonant frequency ω_r = 1 / √(LC) = 1 / √(5.0 × 80 × 10⁻⁶) = 1 / √(400 × 10⁻⁶) = 1 / (20 × 10⁻³) = 50 rad/s.",
+                    "(ii) At resonance, X_L = X_C, so impedance Z = R = 40 Ω.",
+                    "Peak source voltage V_m = V_rms × √2 = 230 × 1.414 = 325.27 V.",
+                    "Current amplitude at resonance I_m = V_m / R = 325.27 / 40 ≈ 8.13 A (and I_rms = 230 / 40 = 5.75 A)."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 5,
+                  question: "Explain the principle and working of a step-up transformer with a neat labelled description. Mention any four sources of energy loss in a transformer and how they are minimized.",
+                  solution: [
+                    "1. Principle: Mutual induction — a changing magnetic flux linked with the primary coil induces an EMF in the secondary coil wound on the same soft iron core.",
+                    "2. Working: An alternating voltage V_p applied to N_p primary turns sets up alternating flux φ. Induced EMFs are ε_p = −N_p dφ/dt and ε_s = −N_s dφ/dt. For an ideal transformer, V_s / V_p = N_s / N_p. For step-up, N_s > N_p.",
+                    "3. Energy Losses & Minimization: (a) Flux leakage — minimized by winding coils one over the other on a closed core. (b) Copper (I²R) loss — minimized using thick copper wire. (c) Eddy current loss — minimized using a laminated iron core. (d) Hysteresis loss — minimized by choosing soft iron with low hysteresis loss."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 2,
+                  question: "Show that the average power dissipated over a complete cycle in a pure inductive AC circuit is zero.",
+                  solution: [
+                    "1. Let applied voltage be v = V_m sin(ωt). In a pure inductor, current lags voltage by π/2: i = I_m sin(ωt − π/2) = −I_m cos(ωt).",
+                    "2. Instantaneous power p = v·i = −V_m I_m sin(ωt) cos(ωt) = −(V_m I_m / 2) sin(2ωt).",
+                    "3. Average power over one full cycle T: P_avg = −(V_m I_m / 2) × ⟨sin(2ωt)⟩ = 0, since the average of sin(2ωt) over a complete cycle is zero."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 3,
+                  question: "A 100 Ω resistor is connected to a 220 V, 50 Hz AC supply. Calculate (i) the RMS value of current and (ii) the net power consumed over a full cycle.",
+                  solution: [
+                    "Given: R = 100 Ω, V_rms = 220 V, f = 50 Hz.",
+                    "(i) RMS current I_rms = V_rms / R = 220 / 100 = 2.2 A.",
+                    "(ii) For a purely resistive circuit, phase angle φ = 0 ⇒ cos φ = 1. Net power P = V_rms × I_rms × 1 = 220 × 2.2 = 484 W."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "An alternating voltage is given by V = 282.8 sin(100π t) V. Its RMS value and frequency are approximately:",
+                  options: ["200 V, 50 Hz", "282.8 V, 100 Hz", "200 V, 100 Hz", "141.4 V, 50 Hz"],
+                  correctIndex: 0,
+                  explanation: "V_rms = V_m / √2 = 282.8 / 1.414 = 200 V. Since ω = 2πf = 100π, frequency f = 50 Hz."
+                },
+                {
+                  question: "If the frequency of an AC source connected across an inductor and a capacitor is doubled, how do X_L and X_C change?",
+                  options: ["Both double", "X_L halves, X_C doubles", "X_L doubles, X_C halves", "Both halve"],
+                  correctIndex: 2,
+                  explanation: "X_L = 2πfL is directly proportional to f (doubles), whereas X_C = 1/(2πfC) is inversely proportional to f (halves)."
+                },
+                {
+                  question: "At resonance in a series LCR circuit, the power factor cos φ and impedance Z are respectively:",
+                  options: ["0 and R", "1 and R", "1 and 0", "0.5 and √(R² + X_L²)"],
+                  correctIndex: 1,
+                  explanation: "At resonance X_L = X_C, so Z = √(R² + 0) = R (minimum) and power factor cos φ = R/Z = R/R = 1."
+                },
+                {
+                  question: "The core of a transformer is laminated primarily to reduce energy loss due to:",
+                  options: ["Flux leakage", "Hysteresis", "Eddy currents", "Copper winding resistance"],
+                  correctIndex: 2,
+                  explanation: "Thin insulated laminations increase electrical resistance perpendicular to the flux, breaking up circular eddy current paths and sharply reducing I²R heating in the core."
+                },
+                {
+                  question: "In a pure capacitive AC circuit, the phase relationship between current and voltage is:",
+                  options: ["Current lags voltage by π/2", "Current leads voltage by π/2", "Both are in phase", "Current leads voltage by π"],
+                  correctIndex: 1,
+                  explanation: "In a pure capacitor, q = C V_m sin(ωt), so i = dq/dt = ωC V_m cos(ωt) = I_m sin(ωt + π/2), meaning current leads voltage by π/2."
+                }
+              ]
+            },
+            {
+              id: "phy-ray-optics",
+              number: "Chapter 9",
+              title: "Ray Optics & Optical Instruments",
+              unitWeightage: "Unit VI • Units V–VI: 18 Marks",
+              readTime: "24 min",
+              tags: ["Total Internal Reflection", "Lens Maker's Formula", "Prism", "Microscope", "Telescope"],
+              notes: [
+                {
+                  heading: "1. Spherical Mirrors, Refraction & Total Internal Reflection (TIR)",
+                  points: [
+                    "Cartesian Sign Convention: Distances measured in the direction of incident light are positive; opposite are negative. Focal length f is negative for concave mirror/lens and positive for convex mirror/lens.",
+                    "Snell's Law: n₁ sin i = n₂ sin r. Frequency of light never changes on refraction; only speed (v = c/n) and wavelength (λ' = λ/n) change.",
+                    "Total Internal Reflection (TIR) requires two strict conditions: (1) Light must travel from a denser medium to a rarer medium (n₁ > n₂), and (2) Angle of incidence i must exceed the critical angle i_c, where sin i_c = n₂/n₁.",
+                    "Applications of TIR: Optical fibres (core has higher refractive index than cladding), brilliance of diamonds (i_c ≈ 24.4°), and total reflecting prisms."
+                  ],
+                  examTip: "Optical fibres transmit signals with almost zero intensity loss because light undergoes repeated TIR at the core-cladding boundary."
+                },
+                {
+                  heading: "2. Refraction at Spherical Surfaces & Lens Maker's Formula",
+                  points: [
+                    "Single spherical refracting surface: n₂/v − n₁/u = (n₂ − n₁)/R (from medium n₁ to medium n₂).",
+                    "Lens Maker's Formula: 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂). If a convex lens (n_g = 1.5) is immersed in a liquid of higher refractive index (n_l > 1.5), (n_g/n_l − 1) becomes negative and it acts as a DIVERGING lens!",
+                    "Thin Lens Formula: 1/f = 1/v − 1/u; linear magnification m = h'/h = v/u. Power P = 1/f (in metres), SI unit Dioptre (D).",
+                    "Thin lenses in contact: 1/f_eq = 1/f₁ + 1/f₂, equivalent power P = P₁ + P₂, and combined magnification m = m₁ × m₂."
+                  ],
+                  examTip: "If a glass lens is immersed in a liquid of identical refractive index (n_l = n_g), 1/f = 0 ⇒ f = ∞ (it behaves as a plane glass plate and becomes invisible)."
+                },
+                {
+                  heading: "3. Refraction Through a Prism",
+                  points: [
+                    "For a prism of refracting angle A: A = r₁ + r₂ and angle of deviation δ = i + e − A.",
+                    "At the angle of minimum deviation (δ = D_m): the ray passes symmetrically through the prism, so i = e and r₁ = r₂ = A/2.",
+                    "Prism Formula: n = sin[(A + D_m)/2] / sin(A/2). For thin prisms (small A), D_m ≈ (n − 1)A."
+                  ],
+                  examTip: "Plot the δ vs i curve cleanly in 3-mark board questions—it is asymmetric with a single minimum at i = e."
+                },
+                {
+                  heading: "4. Optical Instruments: Compound Microscope & Telescope",
+                  points: [
+                    "Simple Microscope: M = 1 + D/f (image at near point D = 25 cm); M = D/f (relaxed eye / image at infinity).",
+                    "Compound Microscope: Uses a short-focal-length objective (f_o) and eyepiece (f_e). Magnifying power M = m_o × m_e = (v_o / u_o)(1 + D/f_e) at near point, or M ≈ (L / f_o)(D / f_e) for image at infinity (L = tube length).",
+                    "Astronomical Refracting Telescope (Normal Adjustment): Objective has large aperture and large f_o; eyepiece has small f_e. Magnifying power M = f_o / f_e, tube length L = f_o + f_e.",
+                    "Reflecting Telescope (Cassegrain): Uses a parabolic concave mirror instead of a lens objective — completely free from chromatic aberration, reduces spherical aberration, and offers higher light-gathering power at lower cost."
+                  ],
+                  examTip: "CBSE frequently asks 2 advantages of reflecting telescopes over refracting telescopes: (1) No chromatic aberration, (2) Lighter/cheaper large-aperture mirror support."
+                }
+              ],
+              formulas: [
+                { name: "Mirror Formula", expression: "1/f = 1/v + 1/u,   m = −v/u", note: "f = R/2 for paraxial rays" },
+                { name: "Critical Angle (TIR)", expression: "sin i_c = n_rarer / n_denser = 1 / n", note: "Valid only from denser to rarer" },
+                { name: "Spherical Surface Refraction", expression: "n₂/v − n₁/u = (n₂ − n₁)/R", note: "Object in n₁, image in n₂" },
+                { name: "Lens Maker's Formula", expression: "1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)", note: "For biconvex: R₁ > 0, R₂ < 0" },
+                { name: "Thin Lens & Power", expression: "1/f = 1/v − 1/u,   P = 1/f(m)", note: "Contact: P = P₁ + P₂" },
+                { name: "Prism Formula", expression: "n = sin[(A + D_m)/2] / sin(A/2)", note: "At min. deviation: i = e, r = A/2" },
+                { name: "Compound Microscope (∞)", expression: "M = (L / f_o) × (D / f_e)", note: "D = 25 cm (least distance of distinct vision)" },
+                { name: "Telescope (Normal Adj.)", expression: "M = f_o / f_e,   L = f_o + f_e", note: "Final image formed at infinity" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 5,
+                  question: "Derive the Lens Maker's Formula for a double convex lens of refractive index n₂ placed in a medium of refractive index n₁. State the assumptions used.",
+                  solution: [
+                    "Assumptions: Lens is thin, aperture is small, and all rays are paraxial.",
+                    "1. Refraction at first spherical surface (radius R₁): n₂/v₁ − n₁/u = (n₂ − n₁)/R₁, where v₁ is the intermediate image distance.",
+                    "2. This intermediate image acts as a virtual object for the second surface (radius R₂), refracting from n₂ back to n₁: n₁/v − n₂/v₁ = (n₁ − n₂)/R₂ = −(n₂ − n₁)/R₂.",
+                    "3. Adding both equations eliminates n₂/v₁: n₁(1/v − 1/u) = (n₂ − n₁)(1/R₁ − 1/R₂).",
+                    "4. Dividing by n₁ and putting u = ∞ ⇒ v = f gives Lens Maker's Formula: 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 3,
+                  question: "A double convex lens has radii of curvature 20 cm and 30 cm and is made of glass of refractive index 1.5. Find its focal length in air.",
+                  solution: [
+                    "Using Cartesian sign convention for a double convex lens: R₁ = +20 cm, R₂ = −30 cm, n = 1.5.",
+                    "1/f = (n − 1)(1/R₁ − 1/R₂) = (1.5 − 1)(1/20 − 1/(−30)) = 0.5 × (1/20 + 1/30).",
+                    "1/f = 0.5 × (5/60) = 0.5 × (1/12) = 1/24.",
+                    "Therefore, focal length f = +24 cm."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "An equilateral glass prism (A = 60°) has refractive index √2. Calculate the angle of minimum deviation D_m and the angle of incidence for minimum deviation.",
+                  solution: [
+                    "Given: A = 60°, n = √2.",
+                    "Using prism formula: n = sin[(A + D_m)/2] / sin(A/2) ⇒ √2 = sin[(60° + D_m)/2] / sin 30°.",
+                    "Since sin 30° = 1/2: sin[(60° + D_m)/2] = √2 × (1/2) = 1/√2 = sin 45°.",
+                    "Thus (60° + D_m)/2 = 45° ⇒ 60° + D_m = 90° ⇒ D_m = 30°.",
+                    "Angle of incidence i = (A + D_m)/2 = 45°."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "An astronomical telescope in normal adjustment has a magnifying power of 20 and the distance between its objective and eyepiece is 105 cm. Find the focal lengths of the objective and eyepiece.",
+                  solution: [
+                    "In normal adjustment: M = f_o / f_e = 20 ⇒ f_o = 20 f_e.",
+                    "Tube length L = f_o + f_e = 105 cm ⇒ 20 f_e + f_e = 105 ⇒ 21 f_e = 105 ⇒ f_e = 5 cm.",
+                    "Hence f_o = 20 × 5 = 100 cm."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "A convex lens of glass (n = 1.5) is immersed in a liquid of refractive index 1.65. The lens will behave as a:",
+                  options: ["Converging lens of shorter focal length", "Converging lens of longer focal length", "Diverging lens", "Plane glass sheet"],
+                  correctIndex: 2,
+                  explanation: "By Lens Maker's formula, 1/f ∝ (n_g/n_l − 1). Since n_g/n_l = 1.5/1.65 < 1, f becomes negative, so the convex lens acts as a diverging lens."
+                },
+                {
+                  question: "Two thin lenses of powers +4 D and −2 D are placed in contact. The focal length of the combination is:",
+                  options: ["+50 cm", "−50 cm", "+25 cm", "+200 cm"],
+                  correctIndex: 0,
+                  explanation: "Combined power P = P₁ + P₂ = +4 − 2 = +2 D. Focal length f = 1/P = 1/2 m = +0.5 m = +50 cm."
+                },
+                {
+                  question: "What is the critical angle for a glass-air interface if the refractive index of glass is √2?",
+                  options: ["30°", "45°", "60°", "90°"],
+                  correctIndex: 1,
+                  explanation: "sin i_c = 1 / n = 1 / √2, which gives i_c = 45°."
+                },
+                {
+                  question: "When a monochromatic light ray enters glass from air, which physical quantity remains unchanged?",
+                  options: ["Wavelength", "Speed", "Frequency", "Direction (for i > 0)"],
+                  correctIndex: 2,
+                  explanation: "Frequency is a characteristic of the light source and does not change across a boundary, while speed and wavelength decrease by a factor of n."
+                },
+                {
+                  question: "For an astronomical refracting telescope in normal adjustment, which statement is correct?",
+                  options: ["M = f_e / f_o and L = f_o − f_e", "M = f_o / f_e and L = f_o + f_e", "M = f_o × f_e and L = f_o + f_e", "f_o must be smaller than f_e"],
+                  correctIndex: 1,
+                  explanation: "In normal adjustment (image at infinity), M = f_o / f_e and tube length L = f_o + f_e, with f_o >> f_e."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "chemistry",
+          name: "Chemistry",
+          code: "Code 043",
+          marksSummary: "70 Theory + 30 Practical",
+          accent: "emerald",
+          tagline: "Highest-weightage Physical & Organic Chemistry units (24/70 Marks)",
+          badgeColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+          gradient: "from-emerald-600 to-teal-600",
+          iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v5.5L4.5 18A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3L14 8.5V3"/><path d="M7.5 14h9"/></svg>`,
+          chapters: [
+            {
+              id: "chem-solutions",
+              number: "Unit I",
+              title: "Solutions",
+              unitWeightage: "Unit I • 7 Marks",
+              readTime: "18 min",
+              tags: ["Henry's Law", "Raoult's Law", "Azeotropes", "Colligative Properties", "van't Hoff Factor"],
+              notes: [
+                {
+                  heading: "1. Concentration Terms & Solubility (Henry's Law)",
+                  points: [
+                    "Molarity (M = moles of solute / L of solution) depends on temperature because volume changes with temperature. Molality (m = moles of solute / kg of solvent), mole fraction (x), and mass percentage (% w/w) are temperature-independent.",
+                    "Henry's Law: At constant temperature, partial pressure of a gas in vapour phase is proportional to its mole fraction in solution: p = K_H · x.",
+                    "Higher the K_H value at a given pressure, lower is the solubility of the gas. K_H increases with temperature — hence aquatic species are more comfortable in cold water than warm water.",
+                    "Applications of Henry's law: Soft drink carbonation under high pressure, scuba diving tanks diluted with He (to prevent bends), and anoxia at high altitudes."
+                  ],
+                  examTip: "Always state 'mass of SOLVENT in kg' (not solution) when writing the formula for molality."
+                },
+                {
+                  heading: "2. Raoult's Law, Ideal/Non-Ideal Solutions & Azeotropes",
+                  points: [
+                    "Raoult's Law: For a solution of volatile liquids, partial vapour pressure of each component is proportional to its mole fraction: p₁ = p₁° x₁, p₂ = p₂° x₂.",
+                    "Ideal Solutions obey Raoult's law over all concentrations: Δ_mix H = 0, Δ_mix V = 0, A–B interactions ≈ A–A and B–B (e.g., n-hexane + n-heptane, benzene + toluene).",
+                    "Positive Deviation: A–B interactions are WEAKER than A–A/B–B; Δ_mix H > 0, Δ_mix V > 0; vapour pressure is higher than predicted. Forms Minimum Boiling Azeotrope (e.g., Ethanol + Water ~95% ethanol, Ethanol + Acetone).",
+                    "Negative Deviation: A–B interactions are STRONGER (often H-bonding); Δ_mix H < 0, Δ_mix V < 0; vapour pressure is lower. Forms Maximum Boiling Azeotrope (e.g., Chloroform + Acetone, 68% HNO₃ + Water)."
+                  ],
+                  examTip: "Azeotropes are binary mixtures having the same composition in liquid and vapour phase; they boil at a constant temperature and cannot be separated by fractional distillation."
+                },
+                {
+                  heading: "3. Colligative Properties & van't Hoff Factor (i)",
+                  points: [
+                    "Colligative properties depend ONLY on the number of solute particles, not on their nature: (1) Relative Lowering of Vapour Pressure, (2) Elevation of Boiling Point, (3) Depression of Freezing Point, (4) Osmotic Pressure.",
+                    "Osmotic pressure (π = CRT) is the preferred method for determining molar masses of proteins and polymers because it is measured at room temperature and produces measurable values even for dilute solutions.",
+                    "Isotonic solutions have equal osmotic pressure (e.g., 0.9% w/v NaCl saline matches human blood cells). Hypertonic causes shrinking (plasmolysis); hypotonic causes swelling.",
+                    "van't Hoff Factor i = Normal molar mass / Abnormal molar mass = Observed colligative property / Calculated colligative property. For dissociation (electrolytes like NaCl, K₂SO₄): i > 1. For association (e.g., acetic acid dimerizing in benzene): i < 1."
+                  ],
+                  examTip: "Never forget to include 'i' in colligative numericals whenever the solute is an electrolyte (KCl, BaCl₂, MgSO₄) or dimerizes in a non-polar solvent!"
+                }
+              ],
+              formulas: [
+                { name: "Henry's Law", expression: "p = K_H · x", note: "Higher K_H ⇒ lower gas solubility" },
+                { name: "Raoult's Law (Total P)", expression: "p_total = p₁° + (p₂° − p₁°) x₂", note: "Valid for ideal binary volatile mixtures" },
+                { name: "Relative Lowering of VP", expression: "(p₁° − p₁) / p₁° = i · x₂", note: "For dilute solutions: x₂ ≈ n₂ / n₁" },
+                { name: "Elevation of Boiling Point", expression: "ΔT_b = i · K_b · m", note: "K_b = ebullioscopic constant (K kg mol⁻¹)" },
+                { name: "Depression of Freezing Point", expression: "ΔT_f = i · K_f · m", note: "K_f = cryoscopic constant (K kg mol⁻¹)" },
+                { name: "Osmotic Pressure", expression: "π = i · C R T = i (n₂/V) R T", note: "R = 0.0821 L atm K⁻¹ mol⁻¹ or 0.083 L bar K⁻¹ mol⁻¹" },
+                { name: "Degree of Dissociation (α)", expression: "α = (i − 1) / (n − 1)", note: "n = ions formed per formula unit" },
+                { name: "Degree of Association (α)", expression: "α = (1 − i) / (1 − 1/n)", note: "For dimerization (n = 2): α = 2(1 − i)" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 3,
+                  question: "Calculate the mass of ascorbic acid (Vitamin C, C₆H₈O₆, molar mass = 176 g mol⁻¹) to be dissolved in 75 g of acetic acid to lower its melting point by 1.5°C. (K_f for acetic acid = 3.9 K kg mol⁻¹).",
+                  solution: [
+                    "Given: ΔT_f = 1.5 K, w₁ = 75 g = 0.075 kg, M₂ = 176 g mol⁻¹, K_f = 3.9 K kg mol⁻¹, i = 1 (non-electrolyte).",
+                    "Using ΔT_f = K_f × (w₂ / M₂) × (1000 / w₁):",
+                    "w₂ = (ΔT_f × M₂ × w₁) / (K_f × 1000) = (1.5 × 176 × 75) / (3.9 × 1000).",
+                    "w₂ = 19800 / 3900 = 5.077 g ≈ 5.08 g."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 2,
+                  question: "What type of deviation from Raoult's law is shown by a mixture of chloroform and acetone? Give reason.",
+                  solution: [
+                    "1. A mixture of chloroform (CHCl₃) and acetone (CH₃COCH₃) shows NEGATIVE deviation from Raoult's law.",
+                    "2. Reason: Chloroform forms an intermolecular hydrogen bond with the carbonyl oxygen of acetone (Cl₃C–H ··· O=C(CH₃)₂). This strengthens A–B interactions compared to pure A–A and B–B interactions, decreasing the escaping tendency of molecules and lowering vapour pressure."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "Determine the osmotic pressure of a solution prepared by dissolving 25 mg of K₂SO₄ in 2 litres of water at 25°C, assuming complete dissociation. (Molar mass of K₂SO₄ = 174 g mol⁻¹, R = 0.0821 L atm K⁻¹ mol⁻¹).",
+                  solution: [
+                    "Given: w₂ = 25 mg = 0.025 g, M₂ = 174 g mol⁻¹, V = 2 L, T = 25 + 273 = 298 K.",
+                    "For complete dissociation of K₂SO₄ → 2K⁺ + SO₄²⁻, van't Hoff factor i = 3.",
+                    "π = i × (w₂ / (M₂ × V)) × R × T = 3 × (0.025 / (174 × 2)) × 0.0821 × 298.",
+                    "π = 3 × 7.184 × 10⁻⁵ × 24.466 = 5.27 × 10⁻³ atm."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "State Henry's law. Why do scuba divers use air diluted with helium in their breathing tanks?",
+                  solution: [
+                    "1. Henry's Law: The partial pressure of a gas in vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution (p = K_H x).",
+                    "2. Underwater, high pressure increases N₂ solubility in blood. On surfacing, pressure drops and dissolved N₂ forms painful, dangerous bubbles (bends) in capillaries. Diluting air with less-soluble He (11.7% He, 56.2% N₂, 32.1% O₂) prevents bends."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "Which of the following concentration terms is independent of temperature?",
+                  options: ["Molarity", "Molality", "Normality", "Volume percentage (% v/v)"],
+                  correctIndex: 1,
+                  explanation: "Molality (moles of solute per kg of solvent) involves only mass, which does not change with temperature."
+                },
+                {
+                  question: "Assuming complete dissociation in dilute aqueous solution, the value of van't Hoff factor (i) for K₂SO₄ is:",
+                  options: ["1", "2", "3", "4"],
+                  correctIndex: 2,
+                  explanation: "K₂SO₄ dissociates into 2 K⁺ + 1 SO₄²⁻ = 3 ions per formula unit, so i = 3."
+                },
+                {
+                  question: "Which of the following 0.1 M aqueous solutions will exhibit the highest boiling point?",
+                  options: ["0.1 M Glucose", "0.1 M NaCl", "0.1 M BaCl₂", "0.1 M Al₂(SO₄)₃"],
+                  correctIndex: 3,
+                  explanation: "ΔT_b = i K_b m. At equal concentration, Al₂(SO₄)₃ produces 5 ions (2 Al³⁺ + 3 SO₄²⁻, i = 5), giving the largest boiling point elevation."
+                },
+                {
+                  question: "A binary mixture of chloroform and acetone exhibits:",
+                  options: ["Positive deviation from Raoult's law", "Negative deviation from Raoult's law", "Ideal behaviour", "Zero enthalpy of mixing"],
+                  correctIndex: 1,
+                  explanation: "Hydrogen bonding between CHCl₃ and CH₃COCH₃ makes A–B attractions stronger than A–A and B–B, causing negative deviation."
+                },
+                {
+                  question: "Aquatic species feel more comfortable in cold water than in warm water because:",
+                  options: ["K_H of O₂ is higher in cold water", "Dissolved O₂ is higher in cold water due to lower K_H", "Water density is lower at 4°C", "O₂ reacts with warm water"],
+                  correctIndex: 1,
+                  explanation: "As temperature decreases, K_H decreases, so the solubility of O₂ (x = p/K_H) increases in cold water."
+                }
+              ]
+            },
+            {
+              id: "chem-electrochemistry",
+              number: "Unit II",
+              title: "Electrochemistry",
+              unitWeightage: "Unit II • 9 Marks (Highest)",
+              readTime: "24 min",
+              tags: ["Nernst Equation", "Gibbs Energy", "Kohlrausch's Law", "Faraday's Laws", "Batteries"],
+              notes: [
+                {
+                  heading: "1. Galvanic Cells, Electrode Potential & Nernst Equation",
+                  points: [
+                    "In a Galvanic (Voltaic) cell, spontaneous redox reactions convert chemical energy into electrical energy. LOAN mnemonic: Left = Oxidation = Anode = Negative.",
+                    "Standard cell EMF: E°_cell = E°_cathode − E°_anode (both expressed as standard reduction potentials). Salt bridge maintains electrical neutrality and completes the internal circuit.",
+                    "Nernst Equation at 298 K for aA + bB ⇌ cC + dD (with n electrons transferred): E_cell = E°_cell − (0.059 / n) log( [C]^c [D]^d / ([A]^a [B]^b) ). Concentration of pure solids and liquids is taken as 1.",
+                    "Thermodynamic link: Δ_r G° = −n F E°_cell and Δ_r G° = −2.303 RT log K_c. Therefore, at 298 K: E°_cell = (0.059 / n) log K_c. For a spontaneous cell reaction, E_cell > 0 and Δ_r G < 0."
+                  ],
+                  examTip: "Electrochemistry is the #1 highest-weightage chapter in Class 12 Chemistry (9 marks). Practice at least 5 Nernst equation numericals with log calculations!"
+                },
+                {
+                  heading: "2. Conductance, Molar Conductivity & Kohlrausch's Law",
+                  points: [
+                    "Conductivity (κ) = G × G* = (1/R)(l/A), where G* = l/A is the cell constant (cm⁻¹). Molar conductivity Λ_m = (κ × 1000) / M (S cm² mol⁻¹).",
+                    "Effect of Dilution: Conductivity (κ) DECREASES on dilution because the number of ions per unit volume decreases. Molar conductivity (Λ_m) INCREASES on dilution because total volume containing 1 mole of electrolyte increases.",
+                    "Strong electrolytes (KCl, NaCl) show a small linear rise in Λ_m vs √c (Debye-Hückel-Onsager: Λ_m = Λ_m° − A√c). Weak electrolytes (CH₃COOH) show a steep rise near zero concentration due to sharp increase in degree of dissociation (α).",
+                    "Kohlrausch's Law of Independent Migration of Ions: At infinite dilution, limiting molar conductivity is the sum of individual cationic and anionic contributions: Λ_m°(A_x B_y) = x λ°_+ + y λ°_−. Used to find Λ_m° of weak electrolytes and α = Λ_m / Λ_m°."
+                  ],
+                  examTip: "CBSE routinely tests: Λ_m°(CH₃COOH) = Λ_m°(CH₃COONa) + Λ_m°(HCl) − Λ_m°(NaCl)."
+                },
+                {
+                  heading: "3. Electrolysis, Faraday's Laws & Commercial Cells",
+                  points: [
+                    "Faraday's First Law: Mass of substance deposited/liberated at an electrode is directly proportional to charge passed: w = Z Q = (M × I × t) / (n F), where 1 F = 96487 C mol⁻¹ ≈ 96500 C mol⁻¹.",
+                    "Faraday's Second Law: When the same charge passes through different electrolytes in series, masses deposited are proportional to their chemical equivalent weights (w₁/w₂ = E₁/E₂).",
+                    "Lead Storage Battery (Secondary): Anode = Pb, Cathode = grid of Pb packed with PbO₂, Electrolyte = 38% H₂SO₄. During discharging: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O (both electrodes form PbSO₄; reversed on charging).",
+                    "H₂–O₂ Fuel Cell: Directly converts combustion energy of H₂ and O₂ into electricity (~70% efficiency), pollution-free (by-product is water used by astronauts). Overall reaction: 2H₂(g) + O₂(g) → 2H₂O(l)."
+                  ],
+                  examTip: "Remember corrosion (rusting of iron) is an electrochemical cell: Fe → Fe²⁺ + 2e⁻ (anode) and O₂ + 4H⁺ + 4e⁻ → 2H₂O (cathode)."
+                }
+              ],
+              formulas: [
+                { name: "Standard Cell EMF", expression: "E°_cell = E°_cathode − E°_anode", note: "Use standard reduction potentials only" },
+                { name: "Nernst Equation (298 K)", expression: "E_cell = E°_cell − (0.059 / n) log Q", note: "Pure solids/liquids have activity = 1" },
+                { name: "Gibbs Energy & EMF", expression: "Δ_r G° = −n F E°_cell", note: "1 F ≈ 96500 C mol⁻¹" },
+                { name: "Equilibrium Constant (298 K)", expression: "log K_c = (n E°_cell) / 0.059", note: "At equilibrium, E_cell = 0" },
+                { name: "Molar Conductivity", expression: "Λ_m = (κ × 1000) / M", note: "Units: S cm² mol⁻¹ when κ in S cm⁻¹" },
+                { name: "Kohlrausch's Law", expression: "Λ_m° = ν_+ λ°_+ + ν_− λ°_−", note: "Degree of dissociation α = Λ_m / Λ_m°" },
+                { name: "Dissociation Constant (Weak)", expression: "K_a = (c α²) / (1 − α)", note: "Substitute α = Λ_m / Λ_m°" },
+                { name: "Faraday's First Law", expression: "w = (M × I × t) / (n × 96500)", note: "Q = I × t (in Coulombs)" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 3,
+                  question: "Calculate the EMF of the following cell at 298 K: Mg(s) | Mg²⁺ (0.001 M) || Cu²⁺ (0.0001 M) | Cu(s). Given E°(Mg²⁺/Mg) = −2.36 V and E°(Cu²⁺/Cu) = +0.34 V.",
+                  solution: [
+                    "1. Cell reaction: Mg(s) + Cu²⁺(aq) → Mg²⁺(aq) + Cu(s), so n = 2.",
+                    "2. E°_cell = E°_cathode − E°_anode = 0.34 − (−2.36) = +2.70 V.",
+                    "3. Using Nernst Equation: E_cell = E°_cell − (0.059 / 2) log([Mg²⁺]/[Cu²⁺]).",
+                    "4. E_cell = 2.70 − 0.0295 × log(10⁻³ / 10⁻⁴) = 2.70 − 0.0295 × log(10) = 2.70 − 0.0295 = 2.6705 V ≈ 2.67 V."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 3,
+                  question: "A solution of CuSO₄ is electrolysed for 10 minutes with a current of 1.5 amperes. What is the mass of copper deposited at the cathode? (Atomic mass of Cu = 63.5 g mol⁻¹, 1 F = 96500 C mol⁻¹).",
+                  solution: [
+                    "Given: I = 1.5 A, t = 10 × 60 = 600 s, M = 63.5 g mol⁻¹.",
+                    "Cathode reaction: Cu²⁺ + 2e⁻ → Cu(s), so n = 2.",
+                    "Total charge Q = I × t = 1.5 × 600 = 900 C.",
+                    "Using Faraday's 1st law: w = (M × Q) / (n × F) = (63.5 × 900) / (2 × 96500) = 57150 / 193000 = 0.296 g."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "State Kohlrausch's law of independent migration of ions. Calculate Λ_m° for acetic acid given Λ_m°(HCl) = 426, Λ_m°(NaCl) = 126, and Λ_m°(CH₃COONa) = 91 S cm² mol⁻¹.",
+                  solution: [
+                    "1. Kohlrausch's Law: The limiting molar conductivity of an electrolyte can be represented as the sum of the individual contributions of the anion and cation of the electrolyte.",
+                    "2. Λ_m°(CH₃COOH) = Λ_m°(CH₃COONa) + Λ_m°(HCl) − Λ_m°(NaCl).",
+                    "3. Λ_m°(CH₃COOH) = 91 + 426 − 126 = 391 S cm² mol⁻¹."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "Write the anode, cathode, and overall reactions occurring in a Lead Storage Battery during discharging.",
+                  solution: [
+                    "Anode: Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻",
+                    "Cathode: PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l)",
+                    "Overall Reaction: Pb(s) + PbO₂(s) + 2H₂SO₄(aq) → 2PbSO₄(s) + 2H₂O(l)"
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "How many Faradays of electricity are required to reduce 1 mole of MnO₄⁻ ions to Mn²⁺ ions in acidic medium?",
+                  options: ["1 F", "3 F", "5 F", "7 F"],
+                  correctIndex: 2,
+                  explanation: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Oxidation state of Mn changes from +7 to +2, requiring 5 moles of electrons = 5 F."
+                },
+                {
+                  question: "On dilution of an aqueous solution of an electrolyte, how do conductivity (κ) and molar conductivity (Λ_m) change?",
+                  options: ["Both increase", "Both decrease", "κ decreases, Λ_m increases", "κ increases, Λ_m decreases"],
+                  correctIndex: 2,
+                  explanation: "Dilution reduces the number of ions per unit volume (so κ decreases), while increasing the volume holding 1 mole of electrolyte (so Λ_m increases)."
+                },
+                {
+                  question: "For a spontaneous electrochemical cell reaction, which condition must be satisfied?",
+                  options: ["ΔG > 0, E_cell < 0", "ΔG < 0, E_cell > 0", "ΔG = 0, E_cell > 0", "ΔG < 0, E_cell < 0"],
+                  correctIndex: 1,
+                  explanation: "Since ΔG = −nFE_cell, a spontaneous process requires ΔG < 0, which corresponds to a positive cell potential E_cell > 0."
+                },
+                {
+                  question: "What are the standard CGS/NCERT units of molar conductivity (Λ_m)?",
+                  options: ["S cm⁻¹", "S cm² mol⁻¹", "Ω cm⁻¹ mol⁻¹", "S cm⁻² mol"],
+                  correctIndex: 1,
+                  explanation: "Λ_m = κ / c = (S cm⁻¹) / (mol cm⁻³) = S cm² mol⁻¹."
+                },
+                {
+                  question: "In a Lead Storage Battery during discharging, the solid product formed at BOTH the anode and cathode is:",
+                  options: ["PbO₂", "Pb", "PbSO₄", "Pb(OH)₂"],
+                  correctIndex: 2,
+                  explanation: "Both Pb (anode) and PbO₂ (cathode) react with H₂SO₄ during discharging to form insoluble PbSO₄."
+                }
+              ]
+            },
+            {
+              id: "chem-aldehydes-ketones",
+              number: "Unit VIII",
+              title: "Aldehydes, Ketones & Carboxylic Acids",
+              unitWeightage: "Unit VIII • 8 Marks",
+              readTime: "25 min",
+              tags: ["Named Reactions", "Aldol & Cannizzaro", "Tollen's & Fehling's", "Acidity Order", "HVZ Reaction"],
+              notes: [
+                {
+                  heading: "1. Key Preparation Methods (Board Favourite Named Reactions)",
+                  points: [
+                    "Rosenmund Reduction: Acid chloride + H₂ over Pd–BaSO₄ (partially poisoned catalyst) → Aldehyde (RCOCl → RCHO).",
+                    "Stephen Reaction: Nitriles (RCN) reduced with SnCl₂ + HCl to imine, followed by hydrolysis (H₃O⁺) → RCHO. Alternatively, DIBAL-H reduces nitriles/esters directly to aldehydes.",
+                    "Etard Reaction: Toluene + CrO₂Cl₂ (chromyl chloride in CS₂), followed by H₃O⁺ → Benzaldehyde.",
+                    "Gattermann-Koch Reaction: Benzene + CO + HCl in presence of anhydrous AlCl₃/CuCl → Benzaldehyde.",
+                    "Friedel-Crafts Acylation: Benzene + RCOCl (or ArCOCl) with anhydrous AlCl₃ → Aromatic ketone (e.g., acetophenone)."
+                  ],
+                  examTip: "Make a 1-page flashcard of reagents: Pd/BaSO₄ = Rosenmund; SnCl₂/HCl = Stephen; CrO₂Cl₂/CS₂ = Etard."
+                },
+                {
+                  heading: "2. Nucleophilic Addition & Distinguishing Chemical Tests",
+                  points: [
+                    "Aldehydes are MORE reactive than ketones toward nucleophilic addition due to (1) less steric hindrance and (2) smaller +I electron-donating effect (keeping carbonyl carbon more electrophilic). Order: HCHO > CH₃CHO > CH₃COCH₃.",
+                    "Clemmensen Reduction (Zn-Hg / conc. HCl) & Wolff-Kishner Reduction (NH₂NH₂, then KOH/ethylene glycol, heat) both reduce >C=O directly to >CH₂.",
+                    "Tollen's Test (ammoniacal AgNO₃): Both aliphatic and aromatic aldehydes give a bright silver mirror; ketones do NOT.",
+                    "Fehling's Test (alkaline CuSO₄ + Rochelle salt): Only ALIPHATIC aldehydes give a red-brown Cu₂O precipitate; aromatic aldehydes (benzaldehyde) and ketones do NOT.",
+                    "Iodoform Test (I₂ + NaOH / NaOI): Given by methyl ketones (CH₃CO–) and ethanal (CH₃CHO), producing a yellow precipitate of CHI₃."
+                  ],
+                  examTip: "To distinguish benzaldehyde from ethanal, use Fehling's test (or Iodoform test): ethanal gives positive result, benzaldehyde does not!"
+                },
+                {
+                  heading: "3. Aldol Condensation & Cannizzaro Reaction",
+                  points: [
+                    "Aldol Condensation: Aldehydes or ketones having at least ONE α-hydrogen react in presence of dilute NaOH to form β-hydroxy aldehyde (aldol) or β-hydroxy ketone (ketol), which dehydrates on heating to an α,β-unsaturated carbonyl compound.",
+                    "Cannizzaro Reaction: Aldehydes having NO α-hydrogen (e.g., HCHO, C₆H₅CHO, (CH₃)₃CCHO) undergo self-oxidation and self-reduction (disproportionation) with concentrated NaOH/KOH to give one molecule of alcohol and one molecule of carboxylic acid salt."
+                  ],
+                  examTip: "Check for α-H first! Presence of α-H + dil. NaOH → Aldol; Absence of α-H + conc. NaOH → Cannizzaro."
+                },
+                {
+                  heading: "4. Carboxylic Acids: Acidity Order & HVZ Reaction",
+                  points: [
+                    "Carboxylic acids are stronger acids than phenols because the carboxylate ion (RCOO⁻) is stabilized by two EQUIVALENT resonance structures with negative charge on electronegative oxygen atoms.",
+                    "Electron-withdrawing groups (−F, −Cl, −NO₂, −CN) stabilize RCOO⁻ via −I effect and INCREASE acidity. Electron-donating alkyl groups (+I) DECREASE acidity: CF₃COOH > CCl₃COOH > FCH₂COOH > ClCH₂COOH > HCOOH > CH₃COOH.",
+                    "Hell-Volhard-Zelinsky (HVZ) Reaction: Carboxylic acids having an α-hydrogen react with Cl₂ or Br₂ in presence of small amounts of Red Phosphorus, followed by H₂O, to give α-halocarboxylic acids (RCH₂COOH → RCH(X)COOH)."
+                  ],
+                  examTip: "Benzoic acid does NOT undergo Friedel-Crafts reaction because the −COOH group is strongly deactivating and bonds to the AlCl₃ catalyst."
+                }
+              ],
+              formulas: [
+                { name: "Rosenmund Reduction", expression: "RCOCl + H₂ —(Pd/BaSO₄)→ RCHO + HCl", note: "BaSO₄ prevents further reduction to alcohol" },
+                { name: "Stephen Reaction", expression: "RCN —(1. SnCl₂/HCl, 2. H₃O⁺)→ RCHO", note: "Alternative reagent: DIBAL-H / H₂O" },
+                { name: "Etard Reaction", expression: "C₆H₅CH₃ —(1. CrO₂Cl₂/CS₂, 2. H₃O⁺)→ C₆H₅CHO", note: "Toluene to Benzaldehyde" },
+                { name: "Clemmensen Reduction", expression: ">C=O —(Zn-Hg / conc. HCl)→ >CH₂ + H₂O", note: "Avoid if acid-sensitive groups exist" },
+                { name: "Wolff-Kishner Reduction", expression: ">C=O —(NH₂NH₂; KOH/glycol, Δ)→ >CH₂", note: "Used for base-stable substrates" },
+                { name: "Aldol Condensation", expression: "2 CH₃CHO —(dil. NaOH, Δ)→ CH₃CH=CHCHO + H₂O", note: "Requires α-hydrogen; product: But-2-enal" },
+                { name: "Cannizzaro Reaction", expression: "2 HCHO + conc. NaOH → CH₃OH + HCOONa", note: "Requires NO α-hydrogen" },
+                { name: "HVZ Reaction", expression: "RCH₂COOH —(1. X₂/Red P, 2. H₂O)→ RCH(X)COOH", note: "X = Cl, Br; α-halogenation" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 2,
+                  question: "Give simple chemical tests to distinguish between: (i) Propanal and Propanone, (ii) Benzaldehyde and Acetophenone.",
+                  solution: [
+                    "(i) Propanal vs Propanone: Warm with Tollen's reagent (ammoniacal AgNO₃). Propanal gives a bright silver mirror; propanone gives no reaction. (Alternatively, propanone gives yellow ppt with I₂/NaOH iodoform test, propanal does not.)",
+                    "(ii) Benzaldehyde vs Acetophenone: Warm with Tollen's reagent — Benzaldehyde gives a silver mirror, whereas acetophenone does not. (Or Iodoform test: Acetophenone gives yellow CHI₃ ppt, benzaldehyde does not.)"
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 3,
+                  question: "Arrange the following in increasing order of their acidic strength and justify: CH₃COOH, HCOOH, ClCH₂COOH, FCH₂COOH.",
+                  solution: [
+                    "Increasing order of acidic strength: CH₃COOH < HCOOH < ClCH₂COOH < FCH₂COOH.",
+                    "Justification: In CH₃COOH, the −CH₃ group exerts a +I effect, destabilizing the carboxylate ion and weakening the acid compared to HCOOH.",
+                    "In ClCH₂COOH and FCH₂COOH, halogens exert a −I (electron-withdrawing) effect that disperses negative charge on RCOO⁻, increasing acidity. Since fluorine is more electronegative than chlorine, FCH₂COOH is stronger than ClCH₂COOH."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "Write the chemical equations for the following conversions: (i) Ethanal to But-2-enal, (ii) Toluene to Benzoic acid, (iii) Propanone to Propene.",
+                  solution: [
+                    "(i) Ethanal to But-2-enal: Aldol condensation using dil. NaOH to form 3-hydroxybutanal, followed by heating (−H₂O) to give CH₃–CH=CH–CHO.",
+                    "(ii) Toluene to Benzoic acid: Heat toluene with alkaline KMnO₄ (KMnO₄/KOH, Δ) to form potassium benzoate, then acidify with H₃O⁺ to obtain C₆H₅COOH.",
+                    "(iii) Propanone to Propene: Reduce CH₃COCH₃ with NaBH₄ (or LiAlH₄) to propan-2-ol (CH₃CH(OH)CH₃), then dehydrate with conc. H₂SO₄ at 443 K to get CH₃–CH=CH₂."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "Why are carboxylic acids stronger acids than phenols even though both are stabilized by resonance?",
+                  solution: [
+                    "1. Carboxylate ion (RCOO⁻) has two EQUIVALENT resonance structures in which the negative charge is delocalized exclusively over two highly electronegative oxygen atoms.",
+                    "2. Phenoxide ion (C₆H₅O⁻) has non-equivalent resonance structures where negative charge resides on less electronegative ring carbon atoms. Thus RCOO⁻ is more stable, making carboxylic acids stronger."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "Which of the following compounds will undergo the Cannizzaro reaction with concentrated NaOH?",
+                  options: ["Ethanal", "Propanal", "Benzaldehyde", "Acetone"],
+                  correctIndex: 2,
+                  explanation: "Cannizzaro reaction occurs in aldehydes lacking an α-hydrogen. Benzaldehyde (C₆H₅CHO) has no α-H, whereas ethanal, propanal, and acetone all have α-hydrogens."
+                },
+                {
+                  question: "Which test can distinguish between Ethanal (CH₃CHO) and Benzaldehyde (C₆H₅CHO)?",
+                  options: ["Tollen's test", "Fehling's test", "2,4-DNP test", "Sodium bicarbonate test"],
+                  correctIndex: 1,
+                  explanation: "Both give Tollen's and 2,4-DNP tests, but Fehling's solution oxidizes only aliphatic aldehydes (ethanal gives red-brown Cu₂O ppt; benzaldehyde does not)."
+                },
+                {
+                  question: "The reagent used in Clemmensen reduction to convert a carbonyl group (>C=O) into a methylene group (>CH₂) is:",
+                  options: ["NH₂NH₂ / KOH", "Zn-Hg / conc. HCl", "LiAlH₄ / ether", "Pd / BaSO₄"],
+                  correctIndex: 1,
+                  explanation: "Clemmensen reduction uses amalgamated zinc (Zn-Hg) in concentrated HCl."
+                },
+                {
+                  question: "Which of the following is the strongest carboxylic acid?",
+                  options: ["CH₃COOH", "HCOOH", "ClCH₂COOH", "FCH₂COOH"],
+                  correctIndex: 3,
+                  explanation: "Fluorine has the strongest −I (electron-withdrawing) effect, stabilizing the conjugate base FCH₂COO⁻ the most."
+                },
+                {
+                  question: "Reduction of an acyl chloride (RCOCl) with H₂ in the presence of Pd–BaSO₄ to form an aldehyde is known as:",
+                  options: ["Stephen reaction", "Etard reaction", "Rosenmund reduction", "HVZ reaction"],
+                  correctIndex: 2,
+                  explanation: "Hydrogenation of acyl chlorides over palladium supported on barium sulphate is the Rosenmund reduction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "maths",
+          name: "Mathematics",
+          code: "Code 041",
+          marksSummary: "80 Theory + 20 Internal",
+          accent: "violet",
+          tagline: "Calculus (35M), 3D Geometry (14M) & Probability (8M) — 57/80 Marks",
+          badgeColor: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
+          gradient: "from-violet-600 to-purple-600",
+          iconSvg: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 4H6l6 8-6 8h12"/></svg>`,
+          chapters: [
+            {
+              id: "math-integrals",
+              number: "Chapter 7",
+              title: "Integrals",
+              unitWeightage: "Unit III • Calculus: 35 Marks",
+              readTime: "25 min",
+              tags: ["Substitution", "Partial Fractions", "By Parts (ILATE)", "King's Property", "Definite Integrals"],
+              notes: [
+                {
+                  heading: "1. Core Techniques of Indefinite Integration",
+                  points: [
+                    "Substitution Method: Choose t = g(x) when g'(x)dx appears in the integrand. Useful results: ∫ tan x dx = ln|sec x| + C, ∫ cot x dx = ln|sin x| + C, ∫ sec x dx = ln|sec x + tan x| + C.",
+                    "Special Integrals: Complete the square for quadratics ax² + bx + c to reduce into standard forms involving x² ± a² or a² − x².",
+                    "Partial Fractions: Applicable to proper rational functions P(x)/Q(x) (if deg P ≥ deg Q, perform polynomial long division first). Split linear factors (x−a), repeated linear factors (x−a)², and irreducible quadratics (x²+bx+c).",
+                    "Integration by Parts (ILATE rule): Choose first function u in priority order Inverse trig → Logarithmic → Algebraic → Trigonometric → Exponential. Formula: ∫ u v dx = u ∫ v dx − ∫ (u' ∫ v dx) dx."
+                  ],
+                  examTip: "Always spot the shortcut ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C — it appears almost every year as a 1M or 2M CBSE question!"
+                },
+                {
+                  heading: "2. Definite Integrals & High-Yield Properties",
+                  points: [
+                    "Fundamental Theorem of Calculus: If F'(x) = f(x), then ∫_a^b f(x) dx = F(b) − F(a). Always change the limits whenever you apply a substitution in a definite integral!",
+                    "King's Property (P₄): ∫_a^b f(x) dx = ∫_a^b f(a + b − x) dx. Special case (P₃): ∫_0^a f(x) dx = ∫_0^a f(a − x) dx. Add I + I to simplify symmetric trigonometric fractions instantly.",
+                    "Modulus Functions (P₂): Split ∫_a^b |g(x)| dx at the critical points where g(x) = 0.",
+                    "Even/Odd Symmetry (P₇): For symmetric limits [−a, a], ∫_{−a}^a f(x) dx = 0 if f(−x) = −f(x) (odd), and = 2 ∫_0^a f(x) dx if f(−x) = f(x) (even)."
+                  ],
+                  examTip: "Note: Definite integral as the 'limit of a sum' is deleted from the rationalized CBSE 2026–27 syllabus. Focus heavily on King's property, modulus splitting, and partial fractions."
+                }
+              ],
+              formulas: [
+                { name: "Standard: 1/(x² − a²)", expression: "∫ dx/(x² − a²) = (1/2a) ln|(x − a)/(x + a)| + C", note: "For a² − x²: (1/2a) ln|(a + x)/(a − x)| + C" },
+                { name: "Standard: 1/(x² + a²)", expression: "∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + C", note: "Most frequent quadratic integral" },
+                { name: "Standard: 1/√(a² − x²)", expression: "∫ dx/√(a² − x²) = sin⁻¹(x/a) + C", note: "|x| < a" },
+                { name: "Standard: 1/√(x² ± a²)", expression: "∫ dx/√(x² ± a²) = ln|x + √(x² ± a²)| + C", note: "Keep sign consistent" },
+                { name: "Exponential Shortcut", expression: "∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C", note: "Split fractions to reveal f(x) + f'(x)" },
+                { name: "Integration by Parts", expression: "∫ u v dx = u ∫ v dx − ∫ (du/dx · ∫ v dx) dx", note: "Choose u via ILATE priority" },
+                { name: "King's Property (P₄)", expression: "∫_a^b f(x) dx = ∫_a^b f(a + b − x) dx", note: "Add original & transformed I" },
+                { name: "Even / Odd Property (P₇)", expression: "∫_{−a}^a f(x) dx = 0 (odd)  |  2∫_0^a f(x) dx (even)", note: "Always check f(−x) first!" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 3,
+                  question: "Evaluate the definite integral: I = ∫_0^{π/2} [ √(sin x) / (√(sin x) + √(cos x)) ] dx.",
+                  solution: [
+                    "1. Let I = ∫_0^{π/2} [ √(sin x) / (√(sin x) + √(cos x)) ] dx ... (Eq. 1)",
+                    "2. Apply King's property ∫_0^a f(x) dx = ∫_0^a f(a − x) dx, replacing x with (π/2 − x):",
+                    "   I = ∫_0^{π/2} [ √(cos x) / (√(cos x) + √(sin x)) ] dx ... (Eq. 2)",
+                    "3. Adding Eq. 1 and Eq. 2: 2I = ∫_0^{π/2} [ (√(sin x) + √(cos x)) / (√(sin x) + √(cos x)) ] dx = ∫_0^{π/2} 1 dx = [x]_0^{π/2} = π/2.",
+                    "4. Therefore, I = π/4."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 3,
+                  question: "Evaluate: ∫ [ x / ((x + 1)(x + 2)) ] dx.",
+                  solution: [
+                    "1. Use partial fractions: x / [(x + 1)(x + 2)] = A/(x + 1) + B/(x + 2).",
+                    "2. Thus x = A(x + 2) + B(x + 1).",
+                    "3. Put x = −1 ⇒ −1 = A(1) ⇒ A = −1. Put x = −2 ⇒ −2 = B(−1) ⇒ B = 2.",
+                    "4. Integrate: ∫ [ −1/(x + 1) + 2/(x + 2) ] dx = −ln|x + 1| + 2 ln|x + 2| + C = ln[ (x + 2)² / |x + 1| ] + C."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "Evaluate: ∫_0^2 |x − 1| dx.",
+                  solution: [
+                    "1. Critical point: x − 1 = 0 ⇒ x = 1 ∈ [0, 2].",
+                    "2. For x ∈ [0, 1], |x − 1| = −(x − 1) = 1 − x. For x ∈ [1, 2], |x − 1| = x − 1.",
+                    "3. I = ∫_0^1 (1 − x) dx + ∫_1^2 (x − 1) dx = [x − x²/2]_0^1 + [x²/2 − x]_1^2.",
+                    "4. I = (1 − 1/2) + [ (2 − 2) − (1/2 − 1) ] = 1/2 + 1/2 = 1."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "Evaluate: ∫ e^x [ (x − 1) / x² ] dx.",
+                  solution: [
+                    "1. Rewrite the integrand: (x − 1)/x² = 1/x − 1/x².",
+                    "2. Let f(x) = 1/x, then f'(x) = −1/x².",
+                    "3. Using ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C, the integral equals (e^x / x) + C."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "The value of ∫_0^{π/2} [ sin x / (sin x + cos x) ] dx is:",
+                  options: ["π/2", "π/4", "π", "0"],
+                  correctIndex: 1,
+                  explanation: "By King's property, 2I = ∫_0^{π/2} 1 dx = π/2, hence I = π/4."
+                },
+                {
+                  question: "Evaluate ∫_{−π/2}^{π/2} sin⁷ x dx:",
+                  options: ["1", "2/7", "0", "π/2"],
+                  correctIndex: 2,
+                  explanation: "Let f(x) = sin⁷ x. Since f(−x) = (−sin x)⁷ = −f(x), f(x) is an odd function on symmetric interval [−π/2, π/2], so the integral is 0."
+                },
+                {
+                  question: "∫ e^x (sec x + sec x tan x) dx is equal to:",
+                  options: ["e^x tan x + C", "e^x sec x + C", "e^x cos x + C", "e^x sec² x + C"],
+                  correctIndex: 1,
+                  explanation: "Here f(x) = sec x and f'(x) = sec x tan x. By ∫ e^x [f(x) + f'(x)] dx = e^x f(x) + C, the answer is e^x sec x + C."
+                },
+                {
+                  question: "The value of ∫_1^{√3} [ dx / (1 + x²) ] is:",
+                  options: ["π/3", "π/6", "π/12", "π/4"],
+                  correctIndex: 2,
+                  explanation: "[tan⁻¹ x]_1^{√3} = tan⁻¹(√3) − tan⁻¹(1) = π/3 − π/4 = π/12."
+                },
+                {
+                  question: "∫ [ dx / (sin² x cos² x) ] equals:",
+                  options: ["tan x + cot x + C", "tan x − cot x + C", "sin x cos x + C", "sec x + cosec x + C"],
+                  correctIndex: 1,
+                  explanation: "Replace numerator 1 with sin² x + cos² x: ∫ (sec² x + cosec² x) dx = tan x − cot x + C."
+                }
+              ]
+            },
+            {
+              id: "math-3d-geometry",
+              number: "Chapter 11",
+              title: "Three-Dimensional Geometry",
+              unitWeightage: "Unit IV • Vectors & 3D: 14 Marks",
+              readTime: "18 min",
+              tags: ["Direction Cosines", "Line Equations", "Angle Between Lines", "Skew Lines Shortest Distance"],
+              notes: [
+                {
+                  heading: "1. Direction Cosines (DCs) & Direction Ratios (DRs)",
+                  points: [
+                    "If a directed line makes angles α, β, γ with the positive x, y, z axes, its direction cosines are l = cos α, m = cos β, n = cos γ, always satisfying l² + m² + n² = 1.",
+                    "Direction ratios (a, b, c) are any three numbers proportional to l, m, n. Converting DRs to DCs: l = ± a / √(a² + b² + c²), and similarly for m and n.",
+                    "DRs of a line joining P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) are (x₂ − x₁, y₂ − y₁, z₂ − z₁)."
+                  ],
+                  examTip: "Planes are COMPLETELY DELETED from the rationalized CBSE 2026–27 syllabus! Focus 100% on Lines, Foot of Perpendicular, Image of a Point in a Line, and Shortest Distance."
+                },
+                {
+                  heading: "2. Equations of a Line in Space & Angle Between Lines",
+                  points: [
+                    "Vector equation of a line passing through point A(a⃗) and parallel to direction vector b⃗: r⃗ = a⃗ + λ b⃗.",
+                    "Cartesian form: (x − x₁)/a = (y − y₁)/b = (z − z₁)/c. ALWAYS rewrite non-standard equations so coefficients of x, y, z are +1 before reading DRs!",
+                    "Acute angle θ between two lines with direction vectors b⃗₁ and b⃗₂: cos θ = |b⃗₁ · b⃗₂| / (|b⃗₁| |b⃗₂|).",
+                    "Perpendicularity condition: a₁a₂ + b₁b₂ + c₁c₂ = 0. Parallelism condition: a₁/a₂ = b₁/b₂ = c₁/c₂."
+                  ],
+                  examTip: "A classic 1-mark CBSE trap is writing (3 − z)/5 — rewrite it as (z − 3)/(−5) so you don't miss the minus sign in the direction ratio!"
+                },
+                {
+                  heading: "3. Shortest Distance Between Skew & Parallel Lines",
+                  points: [
+                    "Skew lines are lines in 3D space that are neither parallel nor intersecting (they lie in different planes).",
+                    "Shortest distance between skew lines r⃗ = a⃗₁ + λ b⃗₁ and r⃗ = a⃗₂ + μ b⃗₂: d = | (b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁) | / | b⃗₁ × b⃗₂ |. If numerator = 0, the lines intersect!",
+                    "Distance between parallel lines r⃗ = a⃗₁ + λ b⃗ and r⃗ = a⃗₂ + μ b⃗: d = | b⃗ × (a⃗₂ − a⃗₁) | / | b⃗ |.",
+                    "Guaranteed 5-Mark Problem Type: Finding the foot of perpendicular M from point P to a line (take general point M in terms of λ, set PM⃗ · b⃗ = 0 to solve for λ, then find image P' via midpoint formula)."
+                  ],
+                  examTip: "Always check first whether b⃗₁ and b⃗₂ are proportional (parallel lines) before applying the skew-lines formula—using the skew formula on parallel lines gives 0/0!"
+                }
+              ],
+              formulas: [
+                { name: "Direction Cosines Identity", expression: "l² + m² + n² = 1", note: "sin²α + sin²β + sin²γ = 2" },
+                { name: "Line (Vector Form)", expression: "r⃗ = a⃗ + λ b⃗", note: "Passes through a⃗, parallel to b⃗" },
+                { name: "Line (Cartesian Form)", expression: "(x − x₁)/a = (y − y₁)/b = (z − z₁)/c", note: "Coefficients of x, y, z must be +1" },
+                { name: "Angle Between Two Lines", expression: "cos θ = |b⃗₁ · b⃗₂| / (|b⃗₁| |b⃗₂|)", note: "Perpendicular if b⃗₁ · b⃗₂ = 0" },
+                { name: "Shortest Distance (Skew)", expression: "d = | (b⃗₁ × b⃗₂)·(a⃗₂ − a⃗₁) | / |b⃗₁ × b⃗₂|", note: "Lines intersect if d = 0" },
+                { name: "Distance (Parallel Lines)", expression: "d = | b⃗ × (a⃗₂ − a⃗₁) | / |b⃗|", note: "Use when b⃗₁ ∥ b⃗₂" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 5,
+                  question: "Find the shortest distance between the skew lines: r⃗ = (î + 2ĵ + k̂) + λ(î − ĵ + k̂) and r⃗ = (2î − ĵ − k̂) + μ(2î + ĵ + 2k̂).",
+                  solution: [
+                    "1. Here a⃗₁ = (1, 2, 1), b⃗₁ = (1, −1, 1); a⃗₂ = (2, −1, −1), b⃗₂ = (2, 1, 2).",
+                    "2. a⃗₂ − a⃗₁ = (2−1)î + (−1−2)ĵ + (−1−1)k̂ = î − 3ĵ − 2k̂.",
+                    "3. b⃗₁ × b⃗₂ = |î  ĵ  k̂; 1 −1 1; 2 1 2| = (−2 − 1)î − (2 − 2)ĵ + (1 − (−2))k̂ = −3î + 0ĵ + 3k̂.",
+                    "4. |b⃗₁ × b⃗₂| = √((−3)² + 0² + 3²) = √18 = 3√2.",
+                    "5. (b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁) = (−3)(1) + 0(−3) + 3(−2) = −3 − 6 = −9.",
+                    "6. Shortest distance d = |−9| / (3√2) = 3 / √2 = (3√2) / 2 units."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 3,
+                  question: "Find the distance between the parallel lines r⃗ = (î + 2ĵ − 4k̂) + λ(2î + 3ĵ + 6k̂) and r⃗ = (3î + 3ĵ − 5k̂) + μ(2î + 3ĵ + 6k̂).",
+                  solution: [
+                    "1. Both lines share direction vector b⃗ = 2î + 3ĵ + 6k̂, so they are parallel. |b⃗| = √(4 + 9 + 36) = 7.",
+                    "2. a⃗₂ − a⃗₁ = (3−1)î + (3−2)ĵ + (−5+4)k̂ = 2î + ĵ − k̂.",
+                    "3. b⃗ × (a⃗₂ − a⃗₁) = |î ĵ k̂; 2 3 6; 2 1 −1| = (−3 − 6)î − (−2 − 12)ĵ + (2 − 6)k̂ = −9î + 14ĵ − 4k̂.",
+                    "4. |b⃗ × (a⃗₂ − a⃗₁)| = √(81 + 196 + 16) = √293.",
+                    "5. Distance d = √293 / 7 units."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 2,
+                  question: "Find the value of p so that the lines (1 − x)/3 = (7y − 14)/(2p) = (z − 3)/2 and (7 − 7x)/(3p) = (y − 5)/1 = (6 − z)/5 are perpendicular to each other.",
+                  solution: [
+                    "1. Rewrite in standard form: Line 1: (x − 1)/(−3) = (y − 2)/(2p/7) = (z − 3)/2 ⇒ DRs = (−3, 2p/7, 2).",
+                    "2. Line 2: (x − 1)/(−3p/7) = (y − 5)/1 = (z − 6)/(−5) ⇒ DRs = (−3p/7, 1, −5).",
+                    "3. For perpendicular lines, a₁a₂ + b₁b₂ + c₁c₂ = 0 ⇒ (−3)(−3p/7) + (2p/7)(1) + (2)(−5) = 0.",
+                    "4. (9p/7) + (2p/7) − 10 = 0 ⇒ 11p/7 = 10 ⇒ p = 70/11."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 5,
+                  question: "Find the coordinates of the foot of the perpendicular drawn from the point P(1, 6, 3) to the line x/1 = (y − 1)/2 = (z − 2)/3.",
+                  solution: [
+                    "1. Any general point M on the line is (λ, 2λ + 1, 3λ + 2).",
+                    "2. Direction ratios of PM are (λ − 1, 2λ − 5, 3λ − 1). Direction ratios of the line are (1, 2, 3).",
+                    "3. Since PM is perpendicular to the line: 1(λ − 1) + 2(2λ − 5) + 3(3λ − 1) = 0.",
+                    "4. λ − 1 + 4λ − 10 + 9λ − 3 = 0 ⇒ 14λ − 14 = 0 ⇒ λ = 1.",
+                    "5. Substituting λ = 1 gives the foot of perpendicular M(1, 3, 5)."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "If a line makes angles 90°, 135°, and 45° with the positive x, y, and z axes respectively, its direction cosines are:",
+                  options: ["(0, 1/√2, 1/√2)", "(0, −1/√2, 1/√2)", "(1, −1/√2, 1/√2)", "(0, −1/2, 1/2)"],
+                  correctIndex: 1,
+                  explanation: "l = cos 90° = 0, m = cos 135° = −1/√2, n = cos 45° = 1/√2."
+                },
+                {
+                  question: "The direction ratios of the line (2x − 1)/4 = (y + 2)/3 = (3 − z)/5 are:",
+                  options: ["(4, 3, 5)", "(2, 3, 5)", "(2, 3, −5)", "(4, 3, −5)"],
+                  correctIndex: 2,
+                  explanation: "Rewrite in standard form with +1 coefficients: (x − 1/2)/2 = (y + 2)/3 = (z − 3)/(−5). Hence DRs are (2, 3, −5)."
+                },
+                {
+                  question: "If a line makes equal angles with the three coordinate axes, its direction cosines are:",
+                  options: ["(±1/3, ±1/3, ±1/3)", "(±1/√3, ±1/√3, ±1/√3)", "(±1/√2, ±1/√2, ±1/√2)", "(1, 1, 1)"],
+                  correctIndex: 1,
+                  explanation: "Since l = m = n and l² + m² + n² = 1, we get 3l² = 1 ⇒ l = m = n = ±1/√3."
+                },
+                {
+                  question: "Two lines with direction ratios (1, −2, 3) and (3, k, 1) are perpendicular. The value of k is:",
+                  options: ["2", "3", "−3", "6"],
+                  correctIndex: 1,
+                  explanation: "Perpendicularity condition: (1)(3) + (−2)(k) + (3)(1) = 0 ⇒ 6 − 2k = 0 ⇒ k = 3."
+                },
+                {
+                  question: "The vector equation of the x-axis is:",
+                  options: ["r⃗ = λ(ĵ + k̂)", "r⃗ = λî", "r⃗ = î + λĵ", "r⃗ = λ(î + ĵ + k̂)"],
+                  correctIndex: 1,
+                  explanation: "The x-axis passes through the origin (0⃗) and has direction vector î, so r⃗ = 0⃗ + λî = λî."
+                }
+              ]
+            },
+            {
+              id: "math-probability",
+              number: "Chapter 13",
+              title: "Probability",
+              unitWeightage: "Unit VI • 8 Marks",
+              readTime: "20 min",
+              tags: ["Conditional Probability", "Independent Events", "Total Probability", "Bayes' Theorem", "Random Variable Mean"],
+              notes: [
+                {
+                  heading: "1. Conditional Probability, Multiplication Rule & Independence",
+                  points: [
+                    "Conditional probability of event E given F has already occurred: P(E|F) = P(E ∩ F) / P(F), provided P(F) ≠ 0.",
+                    "Multiplication Theorem: P(E ∩ F) = P(E) · P(F|E) = P(F) · P(E|F). Extends to three events: P(E ∩ F ∩ G) = P(E) P(F|E) P(G|E ∩ F).",
+                    "Independent Events: E and F are independent iff P(E ∩ F) = P(E) · P(F) (equivalently P(E|F) = P(E)). Note: Mutually exclusive events with non-zero probabilities are NEVER independent!",
+                    "If E and F are independent, then (E, F'), (E', F), and (E', F') are also independent. Probability of 'at least one of E or F' = 1 − P(E')P(F')."
+                  ],
+                  examTip: "Never confuse Mutually Exclusive (P(A∩B) = 0) with Independent (P(A∩B) = P(A)P(B))."
+                },
+                {
+                  heading: "2. Law of Total Probability & Bayes' Theorem",
+                  points: [
+                    "Partition of Sample Space: Events E₁, E₂, ..., E_n form a partition if they are pairwise disjoint, exhaustive (union = S), and each has P(E_i) > 0.",
+                    "Theorem of Total Probability: P(A) = Σ P(E_i) · P(A|E_i).",
+                    "Bayes' Theorem (Reverse Conditional Probability): Given that event A has occurred, the probability that it came from cause E_i is P(E_i|A) = [ P(E_i) P(A|E_i) ] / [ Σ P(E_j) P(A|E_j) ].",
+                    "Board Strategy: Clearly define E₁, E₂, ... and A in words first, list P(E_i) and P(A|E_i) cleanly, write the Bayes' formula, then substitute."
+                  ],
+                  examTip: "Bayes' Theorem is almost a guaranteed 4-mark Case Study or 5-mark Long Answer in every CBSE Class 12 Maths board paper."
+                },
+                {
+                  heading: "3. Random Variable & Its Mean (Expectation)",
+                  points: [
+                    "A discrete random variable X assigns a real number to each outcome of a random experiment. Its probability distribution table lists values x_i with probabilities p_i such that p_i ≥ 0 and Σ p_i = 1.",
+                    "Mean (Expected Value) of X: μ = E(X) = Σ x_i p_i.",
+                    "Rationalized Syllabus Note: Variance, Standard Deviation of a random variable, and Bernoulli Trials / Binomial Distribution are DELETED from the 2026–27 CBSE syllabus."
+                  ],
+                  examTip: "Double-check Σ p_i = 1 in every probability distribution table before computing E(X) = Σ x_i p_i."
+                }
+              ],
+              formulas: [
+                { name: "Conditional Probability", expression: "P(E|F) = P(E ∩ F) / P(F)", note: "P(F) > 0; P(E'|F) = 1 − P(E|F)" },
+                { name: "Independent Events", expression: "P(E ∩ F) = P(E) · P(F)", note: "At least one: P(E∪F) = 1 − P(E')P(F')" },
+                { name: "Total Probability Theorem", expression: "P(A) = Σ P(E_i) P(A|E_i)", note: "E_i form a partition of S" },
+                { name: "Bayes' Theorem", expression: "P(E_i|A) = [P(E_i) P(A|E_i)] / [Σ P(E_j) P(A|E_j)]", note: "Posterior probability of cause E_i" },
+                { name: "Probability Distribution", expression: "p_i ≥ 0  and  Σ p_i = 1", note: "Check sum equals 1" },
+                { name: "Mean of Random Variable", expression: "E(X) = μ = Σ x_i p_i", note: "Variance & Binomial dist. excluded" }
+              ],
+              pyqs: [
+                {
+                  year: "CBSE 2024",
+                  marks: 4,
+                  question: "Bag I contains 3 red and 4 black balls while Bag II contains 5 red and 6 black balls. One ball is drawn at random from one of the bags and it is found to be red. Find the probability that it was drawn from Bag II.",
+                  solution: [
+                    "1. Let E₁ = event of choosing Bag I, E₂ = choosing Bag II, and A = drawing a red ball.",
+                    "2. P(E₁) = P(E₂) = 1/2. P(A|E₁) = 3/7, P(A|E₂) = 5/11.",
+                    "3. By Bayes' Theorem: P(E₂|A) = [P(E₂) P(A|E₂)] / [P(E₁) P(A|E₁) + P(E₂) P(A|E₂)].",
+                    "4. P(E₂|A) = [ (1/2)(5/11) ] / [ (1/2)(3/7) + (1/2)(5/11) ] = (5/11) / (33/77 + 35/77) = (35/77) / (68/77) = 35/68."
+                  ]
+                },
+                {
+                  year: "CBSE 2023",
+                  marks: 2,
+                  question: "Probability of solving a specific problem independently by A and B are 1/2 and 1/3 respectively. If both try to solve the problem independently, find the probability that (i) the problem is solved, (ii) exactly one of them solves it.",
+                  solution: [
+                    "Given: P(A) = 1/2 ⇒ P(A') = 1/2; P(B) = 1/3 ⇒ P(B') = 2/3.",
+                    "(i) P(problem solved) = 1 − P(neither solves) = 1 − P(A')P(B') = 1 − (1/2)(2/3) = 1 − 1/3 = 2/3.",
+                    "(ii) P(exactly one solves) = P(A)P(B') + P(A')P(B) = (1/2)(2/3) + (1/2)(1/3) = 2/6 + 1/6 = 1/2."
+                  ]
+                },
+                {
+                  year: "CBSE 2025",
+                  marks: 3,
+                  question: "Find the probability distribution of the number of heads in two tosses of a fair coin, and hence find its mean.",
+                  solution: [
+                    "1. Sample space S = {HH, HT, TH, TT} (4 equally likely outcomes). Let X = number of heads ∈ {0, 1, 2}.",
+                    "2. P(X = 0) = 1/4, P(X = 1) = 2/4 = 1/2, P(X = 2) = 1/4. (Check: 1/4 + 1/2 + 1/4 = 1).",
+                    "3. Mean E(X) = Σ x_i p_i = 0(1/4) + 1(1/2) + 2(1/4) = 0 + 0.5 + 0.5 = 1."
+                  ]
+                },
+                {
+                  year: "CBSE 2022",
+                  marks: 2,
+                  question: "A die is thrown twice and the sum of the numbers appearing is observed to be 6. What is the conditional probability that the number 4 has appeared at least once?",
+                  solution: [
+                    "1. Let F = event that sum is 6 = {(1,5), (2,4), (3,3), (4,2), (5,1)} ⇒ n(F) = 5.",
+                    "2. Let E = event that 4 appears at least once. Then E ∩ F = {(2,4), (4,2)} ⇒ n(E ∩ F) = 2.",
+                    "3. P(E|F) = n(E ∩ F) / n(F) = 2/5."
+                  ]
+                }
+              ],
+              mcqs: [
+                {
+                  question: "If A and B are independent events with P(A) = 0.4 and P(B) = 0.5, then P(A ∪ B) is:",
+                  options: ["0.9", "0.7", "0.2", "0.8"],
+                  correctIndex: 1,
+                  explanation: "For independent events, P(A ∩ B) = 0.4 × 0.5 = 0.2. Thus P(A ∪ B) = 0.4 + 0.5 − 0.2 = 0.7."
+                },
+                {
+                  question: "If P(A) = 0.3, P(B) = 0.6, and P(B|A) = 0.5, find P(A ∩ B):",
+                  options: ["0.18", "0.30", "0.15", "0.45"],
+                  correctIndex: 2,
+                  explanation: "By multiplication rule, P(A ∩ B) = P(A) · P(B|A) = 0.3 × 0.5 = 0.15."
+                },
+                {
+                  question: "A random variable X takes values 0, 1, 2 with probabilities k, 2k, 3k respectively. The value of k is:",
+                  options: ["1/3", "1/6", "1/2", "1/5"],
+                  correctIndex: 1,
+                  explanation: "Sum of probabilities must be 1: k + 2k + 3k = 1 ⇒ 6k = 1 ⇒ k = 1/6."
+                },
+                {
+                  question: "A fair die is rolled twice and the sum of numbers is 6. The probability that 4 appeared at least once is:",
+                  options: ["1/5", "2/5", "1/3", "2/36"],
+                  correctIndex: 1,
+                  explanation: "Out of 5 outcomes summing to 6 — {(1,5), (2,4), (3,3), (4,2), (5,1)} — exactly 2 contain a 4. Thus P = 2/5."
+                },
+                {
+                  question: "If P(A|B) = P(A) with P(B) > 0, then events A and B are:",
+                  options: ["Mutually exclusive", "Exhaustive", "Independent", "Impossible"],
+                  correctIndex: 2,
+                  explanation: "P(A|B) = P(A) implies P(A ∩ B) / P(B) = P(A) ⇒ P(A ∩ B) = P(A)P(B), which is the definition of independent events."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT & SAFE LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "studysathi_cbse12_pcm_v1";
+
+    function loadPersistedState() {
+      const defaults = {
+        completed: {},
+        bookmarks: {},
+        bestScores: {},
+        theme: "light"
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          completed: parsed.completed || {},
+          bookmarks: parsed.bookmarks || {},
+          bestScores: parsed.bestScores || {},
+          theme: parsed.theme === "dark" ? "dark" : "light"
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.saved));
+      } catch (e) {
+        // Ignore storage quota or sandbox restrictions gracefully
+      }
+    }
+
+    const state = {
+      view: "home", // "home" | "subject" | "chapter"
+      subjectId: null,
+      chapterId: null,
+      activeTab: "notes", // "notes" | "formulas" | "pyqs" | "quiz"
+      chapterFilter: "all", // "all" | "bookmarked" | "incomplete"
+      openPyqs: {}, // { "chapterId-idx": true }
+      quizAnswers: {}, // { chapterId: { qIdx: optionIdx } }
+      quizSubmitted: {}, // { chapterId: boolean }
+      saved: loadPersistedState()
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getAllChapters() {
+      const list = [];
+      studyData.subjects.forEach((sub) => {
+        sub.chapters.forEach((ch) => {
+          list.push({ subject: sub, chapter: ch });
+        });
+      });
+      return list;
+    }
+
+    function getSubject(subjectId) {
+      return studyData.subjects.find((s) => s.id === subjectId) || null;
+    }
+
+    function getChapter(subjectId, chapterId) {
+      const sub = getSubject(subjectId);
+      if (!sub) return null;
+      return sub.chapters.find((c) => c.id === chapterId) || null;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function applyTheme() {
+      if (state.saved.theme === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    function updateHeaderBadges() {
+      const count = Object.values(state.saved.bookmarks).filter(Boolean).length;
+      const badge = document.getElementById("headerBookmarkCount");
+      if (badge) badge.textContent = String(count);
+    }
+
+    function getOverallStats() {
+      const all = getAllChapters();
+      const total = all.length;
+      const completed = all.filter((item) => state.saved.completed[item.chapter.id]).length;
+      const bookmarked = all.filter((item) => state.saved.bookmarks[item.chapter.id]).length;
+      const scoreEntries = Object.values(state.saved.bestScores);
+      const avgQuiz = scoreEntries.length
+        ? Math.round(scoreEntries.reduce((acc, s) => acc + (s.score / s.total) * 100, 0) / scoreEntries.length)
+        : 0;
+      return { total, completed, bookmarked, avgQuiz, attemptedQuizzes: scoreEntries.length };
+    }
+
+    // =========================================================================
+    // NAVIGATION ACTIONS
+    // =========================================================================
+    function goHome() {
+      state.view = "home";
+      state.subjectId = null;
+      state.chapterId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSubject(subjectId) {
+      state.view = "subject";
+      state.subjectId = subjectId;
+      state.chapterId = null;
+      state.chapterFilter = "all";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openChapter(subjectId, chapterId, tab = "notes") {
+      state.view = "chapter";
+      state.subjectId = subjectId;
+      state.chapterId = chapterId;
+      state.activeTab = tab;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleBookmark(chapterId) {
+      const current = Boolean(state.saved.bookmarks[chapterId]);
+      state.saved.bookmarks[chapterId] = !current;
+      savePersistedState();
+      updateHeaderBadges();
+      render();
+      showToast(!current ? "Chapter bookmarked" : "Bookmark removed");
+    }
+
+    function toggleCompleted(chapterId) {
+      const current = Boolean(state.saved.completed[chapterId]);
+      state.saved.completed[chapterId] = !current;
+      savePersistedState();
+      render();
+      showToast(!current ? "Marked as completed!" : "Marked as incomplete");
+    }
+
+    // =========================================================================
+    // GLOBAL INSTANT SEARCH
+    // =========================================================================
+    function runSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      const results = [];
+
+      studyData.subjects.forEach((sub) => {
+        sub.chapters.forEach((ch) => {
+          const titleMatch = ch.title.toLowerCase().includes(q) || sub.name.toLowerCase().includes(q);
+          const tagMatch = ch.tags.find((t) => t.toLowerCase().includes(q));
+          const formulaMatch = ch.formulas.find(
+            (f) => f.name.toLowerCase().includes(q) || f.expression.toLowerCase().includes(q)
+          );
+          const noteMatch = ch.notes.find(
+            (n) =>
+              n.heading.toLowerCase().includes(q) ||
+              n.points.some((p) => p.toLowerCase().includes(q))
+          );
+          const pyqMatch = ch.pyqs.find((p) => p.question.toLowerCase().includes(q));
+
+          if (titleMatch || tagMatch || formulaMatch || noteMatch || pyqMatch) {
+            let matchTab = "notes";
+            let snippet = ch.tags.slice(0, 3).join(" • ");
+            if (!titleMatch && formulaMatch) {
+              matchTab = "formulas";
+              snippet = `Formula: ${formulaMatch.name} — ${formulaMatch.expression}`;
+            } else if (!titleMatch && pyqMatch) {
+              matchTab = "pyqs";
+              snippet = `PYQ (${pyqMatch.year}): ${pyqMatch.question.slice(0, 85)}...`;
+            } else if (!titleMatch && noteMatch) {
+              matchTab = "notes";
+              snippet = `Notes: ${noteMatch.heading}`;
+            }
+            results.push({
+              subjectId: sub.id,
+              subjectName: sub.name,
+              chapterId: ch.id,
+              chapterTitle: ch.title,
+              chapterNumber: ch.number,
+              tab: matchTab,
+              snippet
+            });
+          }
+        });
+      });
+
+      return results;
+    }
+
+    function renderSearchDropdown(dropdownEl, query) {
+      const trimmed = query.trim();
+      if (!trimmed) {
+        dropdownEl.classList.add("hidden");
+        dropdownEl.innerHTML = "";
+        return;
+      }
+      const matches = runSearch(trimmed);
+      dropdownEl.classList.remove("hidden");
+      if (matches.length === 0) {
+        dropdownEl.innerHTML = `<div class="p-4 text-sm text-slate-500 dark:text-slate-400 text-center">No chapters, formulas, or PYQs found for "<strong>${escapeHtml(trimmed)}</strong>".</div>`;
+        return;
+      }
+      dropdownEl.innerHTML = matches
+        .map(
+          (m) => `
+          <button type="button" data-search-sub="${m.subjectId}" data-search-ch="${m.chapterId}" data-search-tab="${m.tab}" class="w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/80 border-b last:border-b-0 border-slate-100 dark:border-slate-800 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtml(m.chapterTitle)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0">${escapeHtml(m.subjectName)}</span>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(m.snippet)}</div>
+          </button>`
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // VIEW RENDERERS
+    // =========================================================================
+    function renderHomeView() {
+      const stats = getOverallStats();
+      const pct = stats.total ? Math.round((stats.completed / stats.total) * 100) : 0;
+
+      const subjectCards = studyData.subjects
+        .map((sub) => {
+          const totalCh = sub.chapters.length;
+          const doneCh = sub.chapters.filter((c) => state.saved.completed[c.id]).length;
+          const subPct = totalCh ? Math.round((doneCh / totalCh) * 100) : 0;
+          const totalPyqs = sub.chapters.reduce((s, c) => s + c.pyqs.length, 0);
+          const totalMcqs = sub.chapters.reduce((s, c) => s + c.mcqs.length, 0);
+
+          return `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${sub.gradient} text-white flex items-center justify-center shadow-sm shrink-0">
+                    ${sub.iconSvg}
+                  </div>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${sub.badgeColor}">${escapeHtml(sub.code)}</span>
+                </div>
+
+                <h2 class="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(sub.name)}</h2>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(sub.marksSummary)}</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(sub.tagline)}</p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${sub.chapters
+                    .map(
+                      (c) => `<button type="button" data-open-chapter="${sub.id}|${c.id}" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors">${escapeHtml(c.title)}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                  <span>${totalCh} Chapters • ${totalPyqs} PYQs • ${totalMcqs} MCQs</span>
+                  <span class="font-bold text-slate-700 dark:text-slate-200">${doneCh}/${totalCh} Done</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r ${sub.gradient} transition-all duration-300" style="width: ${subPct}%"></div>
+                </div>
+                <button type="button" data-open-subject="${sub.id}" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                  <span>Start Studying ${escapeHtml(sub.name)}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <!-- Hero & Progress Dashboard -->
+        <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-8 shadow-lg mb-7 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                CBSE Board 2027 • Rationalized NCERT
+              </span>
+              <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Class 12 PCM High-Yield Self-Study Portal
+              </h1>
+              <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+                Exam-ready revision notes, formula sheets, marking-scheme PYQs, and auto-graded MCQ quizzes for the highest-weightage chapters in Physics, Chemistry, and Maths.
+              </p>
+            </div>
+
+            <!-- Live Progress Stats -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-white">${stats.completed}/${stats.total}</div>
+                <div class="text-[11px] text-indigo-200 font-medium mt-0.5">Completed</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-300">${stats.bookmarked}</div>
+                <div class="text-[11px] text-indigo-200 font-medium mt-0.5">Bookmarked</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">${stats.attemptedQuizzes ? stats.avgQuiz + "%" : "—"}</div>
+                <div class="text-[11px] text-indigo-200 font-medium mt-0.5">Avg Quiz</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex items-center justify-between text-xs text-indigo-200 mb-1.5">
+              <span>Overall High-Yield Syllabus Progress</span>
+              <span class="font-bold text-white">${pct}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subject Cards Grid -->
+        <section>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Choose a Subject</h2>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">9 High-Weightage Chapters Ready</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${subjectCards}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSubjectView() {
+      const sub = getSubject(state.subjectId);
+      if (!sub) return renderHomeView();
+
+      const filteredChapters = sub.chapters.filter((ch) => {
+        if (state.chapterFilter === "bookmarked") return Boolean(state.saved.bookmarks[ch.id]);
+        if (state.chapterFilter === "incomplete") return !state.saved.completed[ch.id];
+        return true;
+      });
+
+      const chapterRows =
+        filteredChapters.length === 0
+          ? `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500 dark:text-slate-400">No chapters match this filter. Switch back to <strong>All Chapters</strong> to view everything.</div>`
+          : filteredChapters
+              .map((ch) => {
+                const isDone = Boolean(state.saved.completed[ch.id]);
+                const isSaved = Boolean(state.saved.bookmarks[ch.id]);
+                const best = state.saved.bestScores[ch.id];
+
+                return `
+                  <div class="bg-white dark:bg-slate-900 border ${isDone ? "border-emerald-300 dark:border-emerald-800/80" : "border-slate-200 dark:border-slate-800"} rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                      <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${sub.badgeColor}">${escapeHtml(ch.number)}</span>
+                          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(ch.unitWeightage)}</span>
+                          <span class="text-xs text-slate-400 dark:text-slate-500">• ${escapeHtml(ch.readTime)} read</span>
+                          ${
+                            best
+                              ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Best MCQ: ${best.score}/${best.total}</span>`
+                              : ""
+                          }
+                        </div>
+
+                        <h3 class="mt-2 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                          <button type="button" data-open-chapter="${sub.id}|${ch.id}" class="text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                            ${escapeHtml(ch.title)}
+                          </button>
+                        </h3>
+
+                        <div class="mt-2.5 flex flex-wrap gap-1.5">
+                          ${ch.tags
+                            .map(
+                              (t) => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(t)}</span>`
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+
+                      <!-- Quick Actions -->
+                      <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                        <div class="flex items-center gap-2">
+                          <button type="button" data-toggle-bookmark="${ch.id}" class="p-2 rounded-xl border ${isSaved ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-600 dark:text-amber-400" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-amber-600"} transition-colors" title="${isSaved ? "Remove Bookmark" : "Bookmark Chapter"}">
+                            <svg class="w-4 h-4 ${isSaved ? "fill-current" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                          </button>
+                          <button type="button" data-toggle-complete="${ch.id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border ${isDone ? "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-emerald-400"} transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span>${isDone ? "Completed" : "Mark Done"}</span>
+                          </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 mt-1">
+                          <button type="button" data-open-chapter-tab="${sub.id}|${ch.id}|notes" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">Study Notes</button>
+                          <button type="button" data-open-chapter-tab="${sub.id}|${ch.id}|formulas" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Formulas</button>
+                          <button type="button" data-open-chapter-tab="${sub.id}|${ch.id}|pyqs" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">PYQs</button>
+                          <button type="button" data-open-chapter-tab="${sub.id}|${ch.id}|quiz" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">Quiz</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+      return `
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">
+          <button type="button" data-nav-home class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium inline-flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            All Subjects
+          </button>
+          <span>/</span>
+          <span class="font-bold text-slate-900 dark:text-white">${escapeHtml(sub.name)}</span>
+        </nav>
+
+        <!-- Subject Header -->
+        <div class="rounded-2xl bg-gradient-to-r ${sub.gradient} text-white p-5 sm:p-7 shadow-md mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">${sub.iconSvg}</div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-white/80">${escapeHtml(sub.code)} • ${escapeHtml(sub.marksSummary)}</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold">${escapeHtml(sub.name)} — Class 12</h1>
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-1.5 bg-black/20 p-1 rounded-xl self-start sm:self-auto">
+            ${[
+              { id: "all", label: "All" },
+              { id: "bookmarked", label: "Bookmarked" },
+              { id: "incomplete", label: "To Do" }
+            ]
+              .map(
+                (f) => `<button type="button" data-filter-chapters="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${state.chapterFilter === f.id ? "bg-white text-slate-900 shadow-sm" : "text-white/85 hover:text-white"}">${f.label}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <!-- Chapter List -->
+        <div class="space-y-4">
+          ${chapterRows}
+        </div>
+      `;
+    }
+
+    function renderChapterNotesTab(ch) {
+      return `
+        <div class="space-y-5">
+          ${ch.notes
+            .map(
+              (sec) => `
+              <article class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">${escapeHtml(sec.heading)}</h2>
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed list-disc pl-5">
+                  ${sec.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+                </ul>
+                ${
+                  sec.examTip
+                    ? `<div class="mt-4 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-900 dark:text-amber-200 flex gap-2.5 items-start">
+                        <span class="font-extrabold uppercase tracking-wide text-[11px] px-2 py-0.5 rounded bg-amber-200/80 dark:bg-amber-900 text-amber-900 dark:text-amber-100 shrink-0 mt-0.5">Board Tip</span>
+                        <span>${escapeHtml(sec.examTip)}</span>
+                      </div>`
+                    : ""
+                }
+              </article>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderChapterFormulasTab(ch) {
+      return `
+        <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+          <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Formula & Key-Points Sheet</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Rapid last-minute revision sheet • ${ch.formulas.length} high-yield items</p>
+            </div>
+          </div>
+          <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            ${ch.formulas
+              .map(
+                (f, i) => `
+                <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                  <div class="sm:w-1/3">
+                    <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mr-1.5">${i + 1}.</span>
+                    <span class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(f.name)}</span>
+                  </div>
+                  <div class="sm:w-2/5 formula-box px-3 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/60 text-sm font-bold text-indigo-950 dark:text-indigo-200 break-words">
+                    ${escapeHtml(f.expression)}
+                  </div>
+                  <div class="sm:w-1/4 text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+                    ${escapeHtml(f.note)}
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapterPyqsTab(ch) {
+      const allOpen = ch.pyqs.every((_, idx) => Boolean(state.openPyqs[`${ch.id}-${idx}`]));
+
+      return `
+        <div class="space-y-4">
+          <div class="no-print flex items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Step-by-step CBSE marking-scheme solutions (${ch.pyqs.length} important PYQs)</p>
+            <button type="button" data-toggle-all-pyqs="${ch.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">
+              ${allOpen ? "Hide All Solutions" : "Show All Solutions"}
+            </button>
+          </div>
+
+          ${ch.pyqs
+            .map((pyq, idx) => {
+              const key = `${ch.id}-${idx}`;
+              const isOpen = Boolean(state.openPyqs[key]);
+              return `
+                <div class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                  <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">Q${idx + 1}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(pyq.year)}</span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">${pyq.marks} Marks</span>
+                  </div>
+
+                  <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">${escapeHtml(pyq.question)}</p>
+
+                  <div class="no-print mt-3">
+                    <button type="button" data-toggle-pyq="${key}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                      <span>${isOpen ? "Hide Marking-Scheme Solution" : "View Step-by-Step Solution"}</span>
+                      <svg class="w-4 h-4 transition-transform ${isOpen ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="pyq-solution ${isOpen ? "block" : "hidden"} mt-3.5 pt-3.5 border-t border-slate-100 dark:border-slate-800 space-y-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Solution</div>
+                    ${pyq.solution.map((step) => `<p>${escapeHtml(step)}</p>`).join("")}
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderChapterQuizTab(ch) {
+      const answers = state.quizAnswers[ch.id] || {};
+      const submitted = Boolean(state.quizSubmitted[ch.id]);
+      const answeredCount = Object.keys(answers).length;
+      const total = ch.mcqs.length;
+      let score = 0;
+
+      if (submitted) {
+        ch.mcqs.forEach((q, idx) => {
+          if (answers[idx] === q.correctIndex) score++;
+        });
+      }
+
+      const best = state.saved.bestScores[ch.id];
+
+      return `
+        <div class="space-y-5">
+          <!-- Score Banner (if submitted) -->
+          ${
+            submitted
+              ? `
+                <div class="rounded-2xl p-5 border ${score >= 4 ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800" : score >= 3 ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800" : "bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800"} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Quiz Result</div>
+                    <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">You scored ${score} / ${total} (${Math.round((score / total) * 100)}%)</div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                      ${score === total ? "Perfect score! You are 100% board-ready for this chapter." : score >= 3 ? "Solid grasp! Review the explanations below to lock in full marks." : "Revisit the Revision Notes & Formula Sheet, then retry for 5/5."}
+                    </p>
+                  </div>
+                  <button type="button" data-retry-quiz="${ch.id}" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition-opacity shrink-0">
+                    Retry Quiz
+                  </button>
+                </div>
+              `
+              : `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Answer all <strong>${total} exam-level MCQs</strong> and submit for instant scoring & explanations.
+                  </div>
+                  <div class="flex items-center gap-2 text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Answered: ${answeredCount}/${total}</span>
+                    ${best ? `<span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Best: ${best.score}/${best.total}</span>` : ""}
+                  </div>
+                </div>
+              `
+          }
+
+          <!-- Questions -->
+          ${ch.mcqs
+            .map((q, qIdx) => {
+              const chosen = answers[qIdx];
+              return `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+                  <div class="flex items-start gap-2.5 mb-3.5">
+                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 shrink-0 mt-0.5">Q${qIdx + 1}</span>
+                    <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">${escapeHtml(q.question)}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${q.options
+                      .map((opt, optIdx) => {
+                        const letter = ["A", "B", "C", "D"][optIdx];
+                        const isSelected = chosen === optIdx;
+                        const isCorrect = optIdx === q.correctIndex;
+                        let btnStyle =
+                          "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-indigo-400";
+
+                        if (!submitted && isSelected) {
+                          btnStyle =
+                            "bg-indigo-50 dark:bg-indigo-950/70 border-indigo-500 text-indigo-950 dark:text-indigo-100 ring-1 ring-indigo-500";
+                        } else if (submitted) {
+                          if (isCorrect) {
+                            btnStyle =
+                              "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200";
+                          } else if (isSelected && !isCorrect) {
+                            btnStyle =
+                              "bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200";
+                          } else {
+                            btnStyle =
+                              "bg-slate-50/50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500";
+                          }
+                        }
+
+                        return `
+                          <button type="button" ${submitted ? "disabled" : ""} data-quiz-select="${ch.id}|${qIdx}|${optIdx}" class="text-left p-3 rounded-xl border text-sm font-medium transition-all flex items-start gap-2.5 ${btnStyle}">
+                            <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-900 border border-current/20 flex items-center justify-center text-xs font-extrabold shrink-0">${letter}</span>
+                            <span class="leading-snug">${escapeHtml(opt)}</span>
+                          </button>
+                        `;
+                      })
+                      .join("")}
+                  </div>
+
+                  ${
+                    submitted
+                      ? `
+                        <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                          <span class="font-extrabold ${chosen === q.correctIndex ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}">
+                            ${chosen === q.correctIndex ? "Correct!" : "Incorrect."}
+                          </span>
+                          ${escapeHtml(q.explanation)}
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+
+          ${
+            !submitted
+              ? `
+                <div class="flex items-center justify-end">
+                  <button type="button" data-submit-quiz="${ch.id}" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Submit Quiz & Check Score (${answeredCount}/${total})
+                  </button>
+                </div>
+              `
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function renderChapterView() {
+      const sub = getSubject(state.subjectId);
+      const ch = getChapter(state.subjectId, state.chapterId);
+      if (!sub || !ch) return renderHomeView();
+
+      const isDone = Boolean(state.saved.completed[ch.id]);
+      const isSaved = Boolean(state.saved.bookmarks[ch.id]);
+
+      const tabs = [
+        { id: "notes", label: "Revision Notes", count: ch.notes.length },
+        { id: "formulas", label: "Formula Sheet", count: ch.formulas.length },
+        { id: "pyqs", label: "Important PYQs", count: ch.pyqs.length },
+        { id: "quiz", label: "MCQ Quiz", count: ch.mcqs.length }
+      ];
+
+      let tabBody = "";
+      if (state.activeTab === "notes") tabBody = renderChapterNotesTab(ch);
+      else if (state.activeTab === "formulas") tabBody = renderChapterFormulasTab(ch);
+      else if (state.activeTab === "pyqs") tabBody = renderChapterPyqsTab(ch);
+      else tabBody = renderChapterQuizTab(ch);
+
+      return `
+        <!-- Breadcrumb -->
+        <nav class="no-print flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">
+          <button type="button" data-nav-home class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium">Home</button>
+          <span>/</span>
+          <button type="button" data-open-subject="${sub.id}" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-medium">${escapeHtml(sub.name)}</button>
+          <span>/</span>
+          <span class="font-bold text-slate-900 dark:text-white truncate">${escapeHtml(ch.title)}</span>
+        </nav>
+
+        <!-- Chapter Top Banner -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm mb-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${sub.badgeColor}">${escapeHtml(sub.name)} • ${escapeHtml(ch.number)}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(ch.unitWeightage)}</span>
+              </div>
+              <h1 class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(ch.title)}</h1>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <button type="button" data-toggle-bookmark="${ch.id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border ${isSaved ? "bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400"} transition-colors">
+                <svg class="w-4 h-4 ${isSaved ? "fill-current" : "fill-none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span>${isSaved ? "Bookmarked" : "Bookmark"}</span>
+              </button>
+
+              <button type="button" data-toggle-complete="${ch.id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border ${isDone ? "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400"} transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>${isDone ? "Completed" : "Mark Complete"}</span>
+              </button>
+
+              <button type="button" id="printChapterBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                <span>Print / PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Study Tabs -->
+          <div class="no-print mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto tab-scroll">
+            ${tabs
+              .map(
+                (t) => `
+                <button type="button" data-select-tab="${t.id}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                  state.activeTab === t.id
+                    ? "bg-slate-900 dark:bg-indigo-600 text-white shadow-sm"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                }">
+                  <span>${t.label}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded-md ${state.activeTab === t.id ? "bg-white/20 text-white" : "bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400"}">${t.count}</span>
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <!-- Active Tab Content (Visible on Screen) -->
+        <div class="no-print">
+          ${tabBody}
+        </div>
+
+        <!-- Complete Print Handout (Only Rendered When Printing to PDF) -->
+        <div class="hidden print-only space-y-6">
+          <div class="border-b-2 border-slate-900 pb-2">
+            <div class="text-xs font-bold uppercase tracking-wider">StudySathi — CBSE Class 12 ${escapeHtml(sub.name)} (2026–27 Rationalized NCERT)</div>
+            <h1 class="text-2xl font-extrabold">${escapeHtml(ch.number)}: ${escapeHtml(ch.title)}</h1>
+            <div class="text-xs">${escapeHtml(ch.unitWeightage)}</div>
+          </div>
+          <section>
+            <h2 class="text-lg font-extrabold mb-2">Part 1: Revision Notes</h2>
+            ${renderChapterNotesTab(ch)}
+          </section>
+          <section>
+            <h2 class="text-lg font-extrabold mb-2">Part 2: Formula & Key-Points Sheet</h2>
+            ${renderChapterFormulasTab(ch)}
+          </section>
+          <section>
+            <h2 class="text-lg font-extrabold mb-2">Part 3: Important Solved PYQs</h2>
+            ${renderChapterPyqsTab(ch)}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBookmarksModal() {
+      const body = document.getElementById("bookmarksModalBody");
+      if (!body) return;
+      const savedItems = getAllChapters().filter((item) => state.saved.bookmarks[item.chapter.id]);
+      if (savedItems.length === 0) {
+        body.innerHTML = `<div class="py-8 text-center text-sm text-slate-500 dark:text-slate-400">No chapters bookmarked yet. Tap the bookmark icon on any chapter to save it here for quick revision.</div>`;
+        return;
+      }
+      body.innerHTML = savedItems
+        .map(
+          ({ subject, chapter }) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <button type="button" data-bookmark-jump="${subject.id}|${chapter.id}" class="text-left flex-1 min-w-0">
+              <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(subject.name)} • ${escapeHtml(chapter.number)}</div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHtml(chapter.title)}</div>
+            </button>
+            <button type="button" data-remove-bookmark-modal="${chapter.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Remove Bookmark">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // MASTER RENDER & EVENT DELEGATION
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+      if (state.view === "home") root.innerHTML = renderHomeView();
+      else if (state.view === "subject") root.innerHTML = renderSubjectView();
+      else if (state.view === "chapter") root.innerHTML = renderChapterView();
+      updateHeaderBadges();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      render();
+
+      // Header Controls
+      document.getElementById("brandHomeBtn").addEventListener("click", goHome);
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.saved.theme = state.saved.theme === "dark" ? "light" : "dark";
+        savePersistedState();
+        applyTheme();
+        showToast(state.saved.theme === "dark" ? "Dark reading mode enabled" : "Light reading mode enabled");
+      });
+
+      // Bookmarks Modal
+      const bookmarksModal = document.getElementById("bookmarksModal");
+      document.getElementById("bookmarksModalBtn").addEventListener("click", () => {
+        renderBookmarksModal();
+        bookmarksModal.classList.remove("hidden");
+      });
+      document.getElementById("closeBookmarksModal").addEventListener("click", () => {
+        bookmarksModal.classList.add("hidden");
+      });
+      bookmarksModal.addEventListener("click", (e) => {
+        if (e.target === bookmarksModal) bookmarksModal.classList.add("hidden");
+        const jump = e.target.closest("[data-bookmark-jump]");
+        if (jump) {
+          const [subId, chId] = jump.getAttribute("data-bookmark-jump").split("|");
+          bookmarksModal.classList.add("hidden");
+          openChapter(subId, chId, "notes");
+        }
+        const rem = e.target.closest("[data-remove-bookmark-modal]");
+        if (rem) {
+          const chId = rem.getAttribute("data-remove-bookmark-modal");
+          toggleBookmark(chId);
+          renderBookmarksModal();
+        }
+      });
+
+      // Scaling Guide Modal
+      const scalingModal = document.getElementById("scalingModal");
+      const openScaling = () => scalingModal.classList.remove("hidden");
+      document.getElementById("scalingGuideBtn").addEventListener("click", openScaling);
+      document.getElementById("footerScalingBtn").addEventListener("click", openScaling);
+      document.getElementById("closeScalingModal").addEventListener("click", () => {
+        scalingModal.classList.add("hidden");
+      });
+      scalingModal.addEventListener("click", (e) => {
+        if (e.target === scalingModal) scalingModal.classList.add("hidden");
+      });
+
+      // Reset Progress Modal
+      const resetModal = document.getElementById("resetModal");
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+      });
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        const theme = state.saved.theme;
+        state.saved = { completed: {}, bookmarks: {}, bestScores: {}, theme };
+        state.quizAnswers = {};
+        state.quizSubmitted = {};
+        savePersistedState();
+        resetModal.classList.add("hidden");
+        render();
+        showToast("Study progress cleared");
+      });
+
+      // Search Inputs (Desktop & Mobile)
+      const searchPairs = [
+        [document.getElementById("globalSearchInput"), document.getElementById("searchDropdown")],
+        [document.getElementById("mobileSearchInput"), document.getElementById("mobileSearchDropdown")]
+      ];
+
+      searchPairs.forEach(([inputEl, dropEl]) => {
+        if (!inputEl || !dropEl) return;
+        inputEl.addEventListener("input", () => renderSearchDropdown(dropEl, inputEl.value));
+        inputEl.addEventListener("focus", () => {
+          if (inputEl.value.trim()) renderSearchDropdown(dropEl, inputEl.value);
+        });
+        dropEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-search-sub]");
+          if (!btn) return;
+          const subId = btn.getAttribute("data-search-sub");
+          const chId = btn.getAttribute("data-search-ch");
+          const tab = btn.getAttribute("data-search-tab") || "notes";
+          inputEl.value = "";
+          dropEl.classList.add("hidden");
+          openChapter(subId, chId, tab);
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        searchPairs.forEach(([inputEl, dropEl]) => {
+          if (!inputEl || !dropEl) return;
+          if (!inputEl.contains(e.target) && !dropEl.contains(e.target)) {
+            dropEl.classList.add("hidden");
+          }
+        });
+      });
+
+      // Main App Event Delegation
+      document.getElementById("appRoot").addEventListener("click", (e) => {
+        const navHome = e.target.closest("[data-nav-home]");
+        if (navHome) {
+          goHome();
+          return;
+        }
+
+        const openSub = e.target.closest("[data-open-subject]");
+        if (openSub) {
+          openSubject(openSub.getAttribute("data-open-subject"));
+          return;
+        }
+
+        const openCh = e.target.closest("[data-open-chapter]");
+        if (openCh) {
+          const [subId, chId] = openCh.getAttribute("data-open-chapter").split("|");
+          openChapter(subId, chId, "notes");
+          return;
+        }
+
+        const openChTab = e.target.closest("[data-open-chapter-tab]");
+        if (openChTab) {
+          const [subId, chId, tab] = openChTab.getAttribute("data-open-chapter-tab").split("|");
+          openChapter(subId, chId, tab);
+          return;
+        }
+
+        const filterBtn = e.target.closest("[data-filter-chapters]");
+        if (filterBtn) {
+          state.chapterFilter = filterBtn.getAttribute("data-filter-chapters");
+          render();
+          return;
+        }
+
+        const bmBtn = e.target.closest("[data-toggle-bookmark]");
+        if (bmBtn) {
+          toggleBookmark(bmBtn.getAttribute("data-toggle-bookmark"));
+          return;
+        }
+
+        const doneBtn = e.target.closest("[data-toggle-complete]");
+        if (doneBtn) {
+          toggleCompleted(doneBtn.getAttribute("data-toggle-complete"));
+          return;
+        }
+
+        const tabBtn = e.target.closest("[data-select-tab]");
+        if (tabBtn) {
+          state.activeTab = tabBtn.getAttribute("data-select-tab");
+          render();
+          return;
+        }
+
+        const printBtn = e.target.closest("#printChapterBtn");
+        if (printBtn) {
+          window.print();
+          return;
+        }
+
+        const pyqBtn = e.target.closest("[data-toggle-pyq]");
+        if (pyqBtn) {
+          const key = pyqBtn.getAttribute("data-toggle-pyq");
+          state.openPyqs[key] = !state.openPyqs[key];
+          render();
+          return;
+        }
+
+        const toggleAllPyq = e.target.closest("[data-toggle-all-pyqs]");
+        if (toggleAllPyq) {
+          const chId = toggleAllPyq.getAttribute("data-toggle-all-pyqs");
+          const ch = getChapter(state.subjectId, chId);
+          if (ch) {
+            const allOpen = ch.pyqs.every((_, idx) => Boolean(state.openPyqs[`${chId}-${idx}`]));
+            ch.pyqs.forEach((_, idx) => {
+              state.openPyqs[`${chId}-${idx}`] = !allOpen;
+            });
+            render();
+          }
+          return;
+        }
+
+        const quizOpt = e.target.closest("[data-quiz-select]");
+        if (quizOpt) {
+          const [chId, qIdxStr, optIdxStr] = quizOpt.getAttribute("data-quiz-select").split("|");
+          if (state.quizSubmitted[chId]) return;
+          if (!state.quizAnswers[chId]) state.quizAnswers[chId] = {};
+          state.quizAnswers[chId][Number(qIdxStr)] = Number(optIdxStr);
+          render();
+          return;
+        }
+
+        const submitQuiz = e.target.closest("[data-submit-quiz]");
+        if (submitQuiz) {
+          const chId = submitQuiz.getAttribute("data-submit-quiz");
+          const ch = getChapter(state.subjectId, chId);
+          if (!ch) return;
+          const answers = state.quizAnswers[chId] || {};
+          if (Object.keys(answers).length < ch.mcqs.length) {
+            showToast(`Please answer all ${ch.mcqs.length} questions before submitting`);
+            return;
+          }
+          state.quizSubmitted[chId] = true;
+          let score = 0;
+          ch.mcqs.forEach((q, idx) => {
+            if (answers[idx] === q.correctIndex) score++;
+          });
+          const prev = state.saved.bestScores[chId];
+          if (!prev || score >= prev.score) {
+            state.saved.bestScores[chId] = { score, total: ch.mcqs.length };
+            savePersistedState();
+          }
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast(`Quiz graded: ${score}/${ch.mcqs.length}`);
+          return;
+        }
+
+        const retryQuiz = e.target.closest("[data-retry-quiz]");
+        if (retryQuiz) {
+          const chId = retryQuiz.getAttribute("data-retry-quiz");
+          state.quizAnswers[chId] = {};
+          state.quizSubmitted[chId] = false;
+          render();
+          return;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```
